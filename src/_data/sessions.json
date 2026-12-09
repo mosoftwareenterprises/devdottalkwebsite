@@ -420,7 +420,7 @@
   {
     "id": 58,
     "eventID": 28,
-    "title": "Second April session",
+    "title": "Lean Coffee Session",
     "duration": 45,
     "description": "This is a Lean Coffee session hosted by Mark Oliver. Lean Coffee is a participant-led format where attendees suggest topics, vote on what matters most, and discuss them in focused, timed rounds. It is interactive by design, so your participation is what makes the session valuable. [Learn how Lean Coffee works](https://agilecoffee.com/leancoffee/).",
     "firstSpeakerName": "Mark Oliver",
@@ -593,28 +593,28 @@
     "slidesUrl": "",
     "status": "upcoming"
   },
-{
-  "id": 78,
-  "eventID": 24,
-  "title": "Data Alchemy: Turning Lead into Gold",
-  "duration": 30,
-  "description": "Most useful public data doesn't arrive as a tidy API. It arrives as HTML tables that change shape every month, spreadsheets with merged headers, PDFs, and free text that spells the same company five different ways. That's the lead. This talk is about the craft of turning it into gold: clean, deduplicated, tested tables you can actually analyse.\n\nUsing open UK datasets published under the Open Government Licence, including police.uk crime records, Companies House company data, Food Standards Agency hygiene ratings and Ministry of Justice statistics, I'll walk through the four stages of the alchemist's work:\n\nNigredo: scraping and landing raw data so you can always replay it\nAlbedo: normalising dates, names, addresses and units\nCitrinitas: deduplicating records and linking them across sources that share no common ID\nRubedo: modelling it for analysis with open formats (Parquet, Apache Iceberg, DuckDB and dbt) on a single laptop instead of a Snowflake bill\nThen comes the assay: proving your gold is real by testing your numbers against published official statistics, and what to do when that test fails.\n\nYou'll leave with patterns for scraping politely and reproducibly, a practical approach to entity matching, and an open-source stack a small team can run for the price of a laptop.",
-  "firstSpeakerName": "Rose Traviss",
-  "firstSpeakerJobTitle": "Founder, Assize Data",
-  "firstSpeakerUrl": "https://www.linkedin.com/in/rose-traviss/",
-  "firstSpeakerBioPicUrl": "/images/speakers/rosetraviss.png",
-  "firstSpeakerTileImageLocation": "",
-  "firstSpeakerBio": "Rose Traviss is the founder of Assize Data Ltd, a small Dorset company that does data and consulting work for the legal sector and runs mock trials and legal education events. She started her career on a technology degree apprenticeship at JPMorganChase in Bournemouth, and received a Rising Star award at the firm's 2023 Global Technology DEI Awards. Today she builds data pipelines on open formats and a single laptop, and spends more time than she'd like reconciling her numbers against official statistics. She's interested in law, open data and making public information genuinely usable.",
-  "secondSpeakerName": "",
-  "secondSpeakerJobTitle": "",
-  "secondSpeakerUrl": "",
-  "secondSpeakerBioPicUrl": "",
-  "secondSpeakerTileImageLocation": "",
-  "secondSpeakerBio": "",
-  "videoUrl": "",
-  "slidesUrl": "",
-  "status": "upcoming"
-},
+  {
+    "id": 78,
+    "eventID": 24,
+    "title": "Data Alchemy: Turning Lead into Gold",
+    "duration": 30,
+    "description": "Most useful public data doesn't arrive as a tidy API. It arrives as HTML tables that change shape every month, spreadsheets with merged headers, PDFs, and free text that spells the same company five different ways. That's the lead. This talk is about the craft of turning it into gold: clean, deduplicated, tested tables you can actually analyse.\n\nUsing open UK datasets published under the Open Government Licence, including police.uk crime records, Companies House company data, Food Standards Agency hygiene ratings and Ministry of Justice statistics, I'll walk through the four stages of the alchemist's work:\n\nNigredo: scraping and landing raw data so you can always replay it\nAlbedo: normalising dates, names, addresses and units\nCitrinitas: deduplicating records and linking them across sources that share no common ID\nRubedo: modelling it for analysis with open formats (Parquet, Apache Iceberg, DuckDB and dbt) on a single laptop instead of a Snowflake bill\nThen comes the assay: proving your gold is real by testing your numbers against published official statistics, and what to do when that test fails.\n\nYou'll leave with patterns for scraping politely and reproducibly, a practical approach to entity matching, and an open-source stack a small team can run for the price of a laptop.",
+    "firstSpeakerName": "Rose Traviss",
+    "firstSpeakerJobTitle": "Founder, Assize Data",
+    "firstSpeakerUrl": "https://www.linkedin.com/in/rose-traviss/",
+    "firstSpeakerBioPicUrl": "/images/speakers/rosetraviss.png",
+    "firstSpeakerTileImageLocation": "",
+    "firstSpeakerBio": "Rose Traviss is the founder of Assize Data Ltd, a small Dorset company that does data and consulting work for the legal sector and runs mock trials and legal education events. She started her career on a technology degree apprenticeship at JPMorganChase in Bournemouth, and received a Rising Star award at the firm's 2023 Global Technology DEI Awards. Today she builds data pipelines on open formats and a single laptop, and spends more time than she'd like reconciling her numbers against official statistics. She's interested in law, open data and making public information genuinely usable.",
+    "secondSpeakerName": "",
+    "secondSpeakerJobTitle": "",
+    "secondSpeakerUrl": "",
+    "secondSpeakerBioPicUrl": "",
+    "secondSpeakerTileImageLocation": "",
+    "secondSpeakerBio": "",
+    "videoUrl": "",
+    "slidesUrl": "",
+    "status": "upcoming"
+  },
 
   {
     "id": 49,
@@ -1701,5 +1701,3 @@
     "status": "past"
   }
 ]
-
-
