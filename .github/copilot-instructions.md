@@ -10,7 +10,7 @@ Static community website built with **Eleventy (11ty)** and **Nunjucks templates
 
 ### Content Structure
 
-- **No data files** – all content embedded inline in templates using Nunjucks macros
+- **Shared data files** hold events and sessions; templates render their content with Nunjucks macros.
 - **YAML frontmatter** defines each page: layout, title, description, includeBlueskyPosts, permalink
 - **Base layout** (`src/_includes/layout.njk`) provides HTML scaffold with header, footer, favicon, OG tags
 - **Index page** (`src/index.njk`) composed entirely of `{% include %}` statements pulling in 20+ section components
@@ -88,8 +88,11 @@ Eleventy copies static assets explicitly:
 
 **Add a new page**: Create `src/new-page.njk` with frontmatter + content  
 **Add index section**: Create `src/_includes/index/section-name.njk`, include in [src/index.njk](src/index.njk)  
-**Add session/event**: Call macro in template (see [previous-sessions.njk](src/previous-sessions.njk) line 14+)  
+**Add session/event**: Update the shared event and session data; see the event runbook in `readme.md`.
+
 **Update redirect**: Edit [staticwebapp.config.json](src/staticwebapp.config.json) routes
+
+**Reschedule a talk without a date**: Set its `eventID` to `0` and `status` to `upcoming` in `src/_data/sessions.json`, retaining its details. Remove its ID from the original event's `sessionIDs` in `src/_data/events.json`, and update the event title and overview if they mention the talk. Check the event page frontmatter, other promotional copy and ticketing information for stale references. Do not mark the whole event cancelled unless that is intended. See the rescheduling runbook in `readme.md`.
 
 > ⚠️ When running any of the above locally, use `mise` commands (`mise run build`, `mise start`, etc.) rather than invoking `npm` directly. This ensures the correct Node version and environment flags are applied.
 
@@ -108,7 +111,7 @@ Eleventy copies static assets explicitly:
 - **File naming**: Kebab-case for .njk files (e.g., `previous-sessions.njk`)
 - **Macro naming**: camelCase (e.g., `sessionInfoItem`, `eventItem`)
 - **Frontmatter fields**: Consistent across pages (layout, title, description, permalink)
-- **No data formats**: Avoid creating new patterns relying on data files
+- **Data formats**: Use the existing shared data files for events and sessions; avoid introducing new data patterns.
 - **Markdown content**: Use `.md` or `.njk`; markdown-it-anchor auto-generates heading anchors
 - **Bluesky feed**: Include `includeBlueskyPosts: true` in frontmatter to load 3 posts
 - **Styling**: All CSS must be in [src/styles.css](src/styles.css). Do NOT use inline `style` attributes in templates or markdown. Create new CSS classes instead and apply them via `class` attributes.

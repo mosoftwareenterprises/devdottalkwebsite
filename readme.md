@@ -112,7 +112,7 @@ Use this monthly checklist to keep event updates complete.
 - [ ] To reserve an undisclosed speaker slot, start the session title with uppercase `ALLOCATED`. The session is hidden from public listings and counts as one filled slot, even without a speaker name.
 - [ ] Keep event/session links in sync:
   - every `sessionIDs` entry must exist in sessions
-  - every session with `eventID = X` must be listed in event `id = X` `sessionIDs`
+  - every session with a nonzero `eventID = X` must be listed in event `id = X` `sessionIDs`; `eventID = 0` means no event is assigned
 - [ ] If no talks are confirmed yet, keep `sessionIDs` empty and show "coming soon" content.
 - [ ] Confirm the page wiring still works: `events.findById(eventId)`, `currentEvent.sessionIDs`, and `eventVenues.findByEvent(currentEvent)`.
 - [ ] If using a new venue, add an include under `src/_includes/venues/` and map it in `src/_includes/venue-details.njk`.
@@ -132,7 +132,15 @@ Use this monthly checklist to keep event updates complete.
 - [ ] Ensure all speakers for the event have a Bio, A Bio Pic Url, and a Url.
 - [ ] Add the event photo url
 
-### Test Structure
+## Reschedule a Talk With No New Date
+
+1. In `src/_data/sessions.json`, retain the talk and speaker details, set `eventID` to `0` and ensure `status` is `upcoming`.
+2. In `src/_data/events.json`, remove the session ID from the original event's `sessionIDs`. Update its title and overview to describe the remaining confirmed lineup; don't cancel the whole event unless it is actually cancelled.
+3. Check the event page's frontmatter and content, other promotional copy and ticketing information for references to the old talk or event title. Update them where applicable.
+4. Verify the talk appears in upcoming sessions without an assigned event and no longer appears in the original event's lineup. Check the event page and event listings for stale descriptions.
+5. When a new date is confirmed, set the session's `eventID` to the new event's ID and add its ID to that event's `sessionIDs`; update the event's promotional details as needed.
+
+## Test Structure
 
 Tests are organized in the `tests/` directory:
 

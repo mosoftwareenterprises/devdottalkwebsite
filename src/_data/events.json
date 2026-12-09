@@ -98,13 +98,13 @@
     "date": "2027-05-26",
     "displayDate": "May 26th 2027",
     "url": "/2027-may-location-info.html",
-    "title": "{dev.talk} - The one in May",
+    "title": "{dev.talk} - The One Where AI Meets Backward Compatibility",
     "photoUrl": "TODO",
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
     "sessionIDs": [59, 60],
-    "overview": ""
+    "overview": "AI can add confidence and complexity when working outside a familiar codebase, but production systems need more than a plausible answer. We’ll also explore how to evolve APIs and database models safely, preserve backward compatibility and build observability into live migrations."
   },
   {
     "id": 28,
@@ -169,9 +169,9 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [49, 50],
+    "sessionIDs": [50, 78],
     "lumaEventId": "evt-2RJGN81UiIB7HHn",
-    "overview": "This event explores how developers can recognise patterns and make better decisions when designing software. Discover how archetypes can reveal business models and make complex problems feel surprisingly clear, then see how thoughtful state boundaries can transform a growing Flutter application. Come for practical ideas on modelling, architecture and avoiding over-engineering, whether you work in mobile development or beyond."
+    "overview": "Attendees will discover two approaches to building structure where there's chaos. First, a live refactor showing how choosing the right boundaries for Flutter state makes applications easier to understand and maintain. Then, an alchemy masterclass in turning messy public datasets into gold—scraping, normalising, deduplicating, and modelling raw data with open-source tools. Both talks explore the craft of knowing where things belong."
   },
   {
     "id": 23,
