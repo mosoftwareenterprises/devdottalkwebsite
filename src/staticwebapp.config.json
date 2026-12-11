@@ -110,13 +110,13 @@
       "statusCode": 301
     },
     {
-      "route": "/2027-january-location-info",
-      "redirect": "/2027-january-location-info.html",
+      "route": "/2026-december-location-info",
+      "redirect": "/2026-december-location-info.html",
       "statusCode": 301
     },
     {
-      "route": "/2027-january-location-info.html",
-      "redirect": "/2027-january-location-info.html",
+      "route": "/2026-december-location-info.html",
+      "redirect": "/2026-december-location-info.html",
       "statusCode": 301
     },
     {

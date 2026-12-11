@@ -134,7 +134,7 @@ Verify every session in the event's `sessionIDs` has:
 
 **File 3: `src/staticwebapp.config.json`**
 
-Update the redirects section:
+Before changing `/next-event`, record its existing destination. That is the previous event URL, which needs the permanent 301 rules. For example, when moving `/next-event` from December 2026 to January 2027, update the redirects section as follows:
 
 ```json
 {
@@ -148,18 +148,18 @@ Update the redirects section:
   "statusCode": 302
 },
 {
-  "route": "/2027-january-location-info",
-  "redirect": "/2027-january-location-info.html",
+  "route": "/2026-december-location-info",
+  "redirect": "/2026-december-location-info.html",
   "statusCode": 301
 },
 {
-  "route": "/2027-january-location-info.html",
-  "redirect": "/2027-january-location-info.html",
+  "route": "/2026-december-location-info.html",
+  "redirect": "/2026-december-location-info.html",
   "statusCode": 301
 }
 ```
 
-**Rule:** `/tickets` points to the Luma ticketing URL; `/next-event` points to the event page URL. When promoting the event, add both 301 rules: the extensionless URL redirects to the `.html` page, and the `.html` URL follows the existing event-page redirect pattern. Do not wait until after the event.
+**Rule:** `/tickets` points to the Luma ticketing URL; `/next-event` points to the new event page. For the previous `/next-event` destination, add any missing 301 rules: the extensionless URL redirects to its `.html` page, and the `.html` URL follows the existing event-page redirect pattern. Do not add these rules for the newly promoted event.
 
 ### 4. Verify Data Consistency
 
@@ -204,8 +204,8 @@ mise start         # Serves at http://localhost:8080 with live reload
 2. **Redirects work:**
    - `/tickets` → Luma checkout URL
    - `/next-event` → event page
-   - The extensionless event URL returns 301 to the `.html` page, which remains accessible
-   - The `.html` event page has its 301 rule in the deployed configuration
+   - The previous event's extensionless URL returns 301 to its `.html` page, which remains accessible
+   - The previous event's `.html` page has its 301 rule in the deployed configuration
 
 3. **Upcoming events list:** http://localhost:8080/
    - January 2027 event appears at top of upcoming
@@ -271,7 +271,7 @@ git worktree remove ../devdottalk-next-event
 | `photoUrl: "TODO"` left as placeholder | Update to an accessible photo album URL; re-build and spot-check |
 | Editing directly on main branch instead of worktree | Restart: clean up stray edits, create worktree, branch from main |
 | Skipping `mise test` or `mise build` | These catch data format errors; don't skip; fix failures before PR |
-| Current event's 301 redirects are missing | Add the extensionless-to-HTML and event-page 301 rules when promoting the event |
+| Previous event's 301 redirects are missing | Use the old `/next-event` destination for the extensionless-to-HTML and event-page 301 rules |
 | Merging PR before GitHub Actions passes | Always wait for build to succeed |
 
 ## Red Flags – STOP and Re-check
@@ -281,7 +281,7 @@ git worktree remove ../devdottalk-next-event
 - Event page 404 or renders with "coming soon" despite sessions linked
 - `/tickets` redirects to wrong URL or 404s
 - `/next-event` still points to old event after build
-- The current event page's 301 rule is missing or the page is inaccessible
+- The previous event page's 301 rule is missing or the page is inaccessible
 - Speaker card shows empty bio or missing image
 - **Any of these = revert changes and debug before creating PR**
 
