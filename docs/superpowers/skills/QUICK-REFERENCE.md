@@ -6,12 +6,12 @@
 
 ## One-Line Summary
 
-**Always use a worktree and validate build before merging—setup an upcoming event with its photo, ticketing checkout, and site-wide redirects.**
+**Always use a worktree and validate build before merging—setup an upcoming event with its photo album link, ticketing checkout, and site-wide redirects.**
 
 ## When to Use This Skill
 
 ✅ **USE:**
-- New upcoming event needs promotion (photo URL, ticketing checkout ID)
+- New upcoming event needs promotion (photo album URL, ticketing checkout ID)
 - Coordinating `/tickets` and `/next-event` redirects
 - Multiple edits across events.json, sessions.json, staticwebapp.config.json
 
@@ -23,12 +23,12 @@
 ## 7-Step Workflow
 
 ```
-1. Collect event details (ID, date, photo, checkout ID)
+1. Collect event details (ID, date, photo album URL, checkout ID)
    ↓
 2. Create worktree: git worktree add ../devdottalk-next-event main
    ↓
 3. Update files:
-   • src/_data/events.json (photo URL, checkout ID)
+   • src/_data/events.json (photo album URL, checkout ID)
    • src/_data/sessions.json (verify sessionIDs exist + speaker bios)
    • src/staticwebapp.config.json (update /tickets and /next-event; add both current event 301 rules)
    ↓
@@ -57,7 +57,7 @@
 | `sessionIDs` reference non-existent sessions | Grep sessions.json to verify each ID exists |
 | Speaker bios are empty strings | Update session record; fill bio in before merge |
 | `/tickets` redirects to wrong URL | Update both `/tickets` and `/next-event` as pair |
-| `photoUrl: "TODO"` left as placeholder | Update to real HTTPS URL; re-build & spot-check |
+| `photoUrl: "TODO"` left as placeholder | Update to an accessible photo album URL; re-build & spot-check |
 | `mise build` fails | Usually JSON error; check syntax in updated files |
 | `/next-event` still points to old event | Rebuild locally to verify staticwebapp.config.json changes |
 
@@ -90,7 +90,6 @@ git worktree remove ../devdottalk-next-event
 ## Browser Spot-Checks
 
 1. **Event page:** http://localhost:8080/2027-january-location-info.html
-   - Photo displays ✓
    - Sessions render with speaker names ✓
    - Venue section visible ✓
 
@@ -102,6 +101,8 @@ git worktree remove ../devdottalk-next-event
    - New event at top of upcoming ✓
    - No broken speaker cards ✓
    - Floating button uses correct checkout ID ✓
+
+4. **Photo album:** Open the album URL; when listed in previous events, its Photos link opens the album ✓
 
 ## Real-World Impact
 

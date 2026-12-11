@@ -13,7 +13,7 @@ Promote a new upcoming event on the {dev.talk} website by updating event records
 
 ## When to Use
 
-- **New upcoming event needs promotion** – updating event record with photo, adding ticketing checkout ID, changing `/tickets` and `/next-event` site-wide
+- **New upcoming event needs promotion** – updating the event's photo album link, adding ticketing checkout ID, changing `/tickets` and `/next-event` site-wide
 - **Coordinating with existing past events** – ensuring November event page stays accessible while December becomes the site-wide next-event redirect
 - **Multiple edits across data files, config, and templates** – event JSON, sessions JSON, redirects config, and optional event page
 
@@ -26,7 +26,7 @@ Promote a new upcoming event on the {dev.talk} website by updating event records
 
 ```
 ┌─ Collect Event Details ──┐
-│  eventID, date, photo    │
+│  eventID, date, album    │
 │  checkout ID, title      │
 └────────┬─────────────────┘
          ▼
@@ -35,7 +35,7 @@ Promote a new upcoming event on the {dev.talk} website by updating event records
 └────────┬────────────────────┘
          ▼
 ┌─ Update Event Data Files ───────────────────┐
-│  1. src/_data/events.json (photo, checkout) │
+│  1. src/_data/events.json (album, checkout) │
 │  2. src/_data/sessions.json (verify links)  │
 │  3. src/staticwebapp.config.json (redirects)│
 └────────┬──────────────────────────────────────┘
@@ -69,7 +69,7 @@ Gather before starting:
 - **Event date** (ISO format: `2027-01-20`)
 - **Display date** (human-readable: `January 20th 2027`)
 - **Event URL** (kebab-case: `/2027-january-location-info.html`)
-- **Photo URL** (web-accessible HTTPS)
+- **Photo album URL** (publicly accessible HTTPS link to the event's photo album, not an individual image)
 - **Checkout ID** (Luma checkout ID: `evt-XXXXX...`)
 - **Luma slug** (from `/r/SLUG` link: `r4s310vc`)
 - **Title & overview** (event tagline, description)
@@ -107,7 +107,7 @@ Locate the event by ID or add it. Update/set these fields:
   "displayDate": "January 20th 2027",
   "url": "/2027-january-location-info.html",
   "title": "{dev.talk} - [event theme]",
-  "photoUrl": "https://example.com/photo.jpg",
+  "photoUrl": "https://photos.app.goo.gl/EXAMPLE",
   "locationName": "Bournemouth University",
   "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
   "venueName": "Room K101, Kimmeridge House",
@@ -117,7 +117,7 @@ Locate the event by ID or add it. Update/set these fields:
 ```
 
 **Critical checks:**
-- `photoUrl` is not `"TODO"` or placeholder
+- `photoUrl` links to the event's photo album, not an image file, and is not `"TODO"` or a placeholder
 - Every ID in `sessionIDs` exists in `src/_data/sessions.json`
 - `date` is ISO format (YYYY-MM-DD)
 - `url` matches the page URL you're creating/updating
@@ -181,7 +181,7 @@ grep -B1 -A3 '"id": 49' src/_data/sessions.json | grep eventID
 - [ ] Every session ID in event's `sessionIDs` exists and has correct `eventID`
 - [ ] Speaker bios are not empty
 - [ ] Speaker URLs and photo URLs are present (not empty strings)
-- [ ] Photo URL for event is not `"TODO"`
+- [ ] Event photo album URL is accessible and is not `"TODO"`
 - [ ] Checkout ID matches Luma event
 
 ### 5. Validate Build & Runtime
@@ -198,7 +198,6 @@ mise start         # Serves at http://localhost:8080 with live reload
 **Spot-check in browser:**
 
 1. **Event page exists:** http://localhost:8080/2027-january-location-info.html
-   - Photo displays
    - Sessions render with speaker names and bios
    - Venue section visible (if `showVenueSection: true` in frontmatter)
 
@@ -217,6 +216,8 @@ mise start         # Serves at http://localhost:8080 with live reload
    - Bottom right corner shows correct checkout ID
    - Clicking opens Luma checkout
 
+5. **Photo album:** Open the album URL. When the event appears in the previous events list, check its Photos link opens the album; `photoUrl` does not display an image.
+
 **Stop if any check fails.** Debug before proceeding.
 
 ### 6. Create PR
@@ -228,7 +229,7 @@ git add .
 
 git commit -m "Setup January 2027 event (ID 27): photo, checkout, redirects
 
-- Update events.json: photo URL, Luma checkout ID
+- Update events.json: photo album URL, Luma checkout ID
 - Update staticwebapp.config.json: /tickets → Luma, /next-event → Jan event
 - Verify sessions 49, 50 linked and speakers complete
 - Validate: mise test, mise build, redirects working"
@@ -267,7 +268,7 @@ git worktree remove ../devdottalk-next-event
 | Forgetting to update `/tickets` or `/next-event` redirects | Both must change together; test both in browser before PR |
 | `sessionIDs` reference non-existent sessions | Grep `src/_data/sessions.json` to verify each ID exists |
 | Speaker bios are empty strings | Check session record; fill in before merge |
-| `photoUrl: "TODO"` left as placeholder | Update to real HTTPS URL; re-build and spot-check |
+| `photoUrl: "TODO"` left as placeholder | Update to an accessible photo album URL; re-build and spot-check |
 | Editing directly on main branch instead of worktree | Restart: clean up stray edits, create worktree, branch from main |
 | Skipping `mise test` or `mise build` | These catch data format errors; don't skip; fix failures before PR |
 | Current event's 301 redirects are missing | Add the extensionless-to-HTML and event-page 301 rules when promoting the event |
