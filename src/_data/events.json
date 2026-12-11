@@ -43,13 +43,13 @@
     "date": "2027-09-29",
     "displayDate": "September 29th 2027",
     "url": "/2027-september-location-info.html",
-    "title": "{dev.talk} - The one after the holidays",
+    "title": "{dev.talk} - The One Where Static Sites Meet Real Users",
     "photoUrl": "TODO",
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [67, 68],
-    "overview": ""
+    "sessionIDs": [46, 67],
+    "overview": "See how Sculpin turns Markdown and Twig templates into static HTML, from creating content to generating and deploying a site. Then explore what can go wrong when AI prototypes reach real users, including confusing prompts, technically correct but unhelpful answers, and assumptions challenged through testing. Together, the talks connect building technology with making it useful in practice."
   },
   {
     "id": 32,

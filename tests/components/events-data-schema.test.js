@@ -19,13 +19,16 @@ function readJson(filePath) {
 }
 
 describe("events.json schema", () => {
-  it("keeps the cancelled October session as an unassigned upcoming session", () => {
+  it("references an existing event for every assigned session", () => {
+    const events = readJson(eventsPath);
     const sessions = readJson(sessionsPath);
-    const session = sessions.find((entry) => entry.id === 46);
+    const eventIds = new Set(events.map((event) => event.id));
 
-    expect(session.eventID).toBe(0);
-    expect(session.status).toBe("upcoming");
-    expect(session.isCancelled).toBeUndefined();
+    for (const session of sessions) {
+      if (session.eventID != null && session.eventID !== 0) {
+        expect(eventIds.has(session.eventID)).toBe(true);
+      }
+    }
   });
 
   it("includes sessionIDs array for every event", () => {

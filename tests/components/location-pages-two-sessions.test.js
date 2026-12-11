@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import { renderTemplate } from "../helpers/nunjucks.js";
+import { mockEvents, mockSessions } from "../fixtures/data.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -37,6 +39,47 @@ describe("location pages from May 2026 onward", () => {
       "By attending this event, you agree to our [Privacy Policy](/privacy-policy.html)"
     );
     expect(content).toContain("[Code of Conduct](/code-of-conduct.html).");
+  });
+
+  describe("2027 location page lineups", () => {
+    const pages = locationPagesFromMay2026.filter((page) =>
+      page.startsWith("2027-")
+    );
+
+    it.each(pages)("%s renders the event's sessions in order", (page) => {
+      const event = { ...mockEvents[0], id: 33, sessionIDs: [998, 999] };
+      const html = renderTemplate(page, {
+        eventId: 33,
+        events: {
+          all: [event],
+          findById: (id) => (id === event.id ? event : null),
+        },
+        sessions: { allEvents: mockSessions },
+      });
+
+      expect(html).toContain("Fictional Frameworks: Not Your Regular Stack");
+      expect(html).toContain("Testing Quantum Debugging Techniques");
+      expect(
+        html.indexOf("Fictional Frameworks: Not Your Regular Stack")
+      ).toBeLessThan(html.indexOf("Testing Quantum Debugging Techniques"));
+      expect(html).not.toContain("Containerized Testing: Isolation Strategies");
+      expect(html).not.toContain("Session not found.");
+    });
+
+    it.each(pages)("%s handles an empty event lineup", (page) => {
+      const event = { ...mockEvents[0], id: 33, sessionIDs: [] };
+      const html = renderTemplate(page, {
+        eventId: 33,
+        events: {
+          all: [event],
+          findById: (id) => (id === event.id ? event : null),
+        },
+        sessions: { allEvents: mockSessions },
+      });
+
+      expect(html).toContain("Speaker details coming soon.");
+      expect(html).not.toContain('class="event-speaker-card"');
+    });
   });
 
   it("support rendering at least two speaker sessions", () => {

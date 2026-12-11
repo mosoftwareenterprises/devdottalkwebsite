@@ -54,9 +54,13 @@ This helps us to manage capacity more effectively.
 
 ## Speakers
 
-{{ speakerSession(51, sessions.allEvents) }}
-
-{{ speakerSession(52, sessions.allEvents) }}
+{% if currentEvent and currentEvent.sessionIDs and currentEvent.sessionIDs.length > 0 %}
+{% for sessionId in currentEvent.sessionIDs %}
+{{ speakerSession(sessionId, sessions.allEvents) }}
+{% endfor %}
+{% else %}
+Speaker details coming soon.
+{% endif %}
 
 ---
 

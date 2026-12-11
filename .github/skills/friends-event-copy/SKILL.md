@@ -22,7 +22,7 @@ Return exactly:
 3. Write a title beginning with either `The One With` or `The One Where`, whichever suits the wording better, and include a memorable detail from both talks where possible. Keep it readable and avoid cramming in every tool name.
 4. Write a short paragraph that says what attendees will hear and why it is useful or interesting.
 5. Preserve named technologies and concepts accurately when they matter: for example, Flutter, setState, Provider, domain-driven design, or Conway's law.
-6. Keep people anonymous in the event copy. Do not include speaker names, employers, biographies, or personal details in the title or overview unless the user explicitly asks for them.
+6. Keep people anonymous in the event copy. Never include a person's name in the overview, even if it appears in the source material. Do not include speaker names, employers, biographies, or personal details in the title or overview; describe contributions by topic instead.
 7. Use only information present in the supplied descriptions and speaker details. Do not invent outcomes, demonstrations, claims, or speaker expertise.
 
 ## Tone
@@ -42,7 +42,7 @@ Before responding, confirm:
 
 - The title starts with either `The One With` or `The One Where`.
 - Both sessions are represented in the title or overview.
-- No person's name or identifying biography detail appears in the title or overview.
+- No person's name appears in the overview, and no identifying biography detail appears in either the title or overview.
 - The overview is one paragraph and short enough for an event page.
 - No unsupported claim or invented detail was added.
 - The output contains only the requested title and overview.

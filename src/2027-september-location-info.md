@@ -1,7 +1,7 @@
 ---
 layout: layout
 title: "{dev.talk} - September 2027"
-description: "Event details for {dev.talk} September 2027 - The one after the holidays"
+description: "Event details for {dev.talk} September 2027 - The one where static sites meet real users"
 includeBlueskyPosts: true
 hideNextEventBanner: true
 hideMainLogo: false
@@ -54,9 +54,13 @@ This helps us to manage capacity more effectively.
 
 ## Speakers
 
-{{ speakerSession(67, sessions.allEvents) }}
-
-{{ speakerSession(68, sessions.allEvents) }}
+{% if currentEvent and currentEvent.sessionIDs and currentEvent.sessionIDs.length > 0 %}
+{% for sessionId in currentEvent.sessionIDs %}
+{{ speakerSession(sessionId, sessions.allEvents) }}
+{% endfor %}
+{% else %}
+Speaker details coming soon.
+{% endif %}
 
 ---
 
