@@ -18,6 +18,7 @@ Promote a new upcoming event on the {dev.talk} website by updating event records
 - **Multiple edits across data files, config, and templates** – event JSON, sessions JSON, redirects config, and optional event page
 
 **When NOT to use:**
+
 - Rescheduling a talk with no new date (use the reschedule runbook in `readme.md` instead)
 - Marking an event cancelled after it passes (handle separately after event date has passed)
 - Minor one-file edits (use direct commit for small copy updates)
@@ -117,6 +118,7 @@ Locate the event by ID or add it. Update/set these fields:
 ```
 
 **Critical checks:**
+
 - `photoUrl` links to the event's photo album, not an image file, and is not `"TODO"` or a placeholder
 - Every ID in `sessionIDs` exists in `src/_data/sessions.json`
 - `date` is ISO format (YYYY-MM-DD)
@@ -125,6 +127,7 @@ Locate the event by ID or add it. Update/set these fields:
 **File 2: `src/_data/sessions.json`**
 
 Verify every session in the event's `sessionIDs` has:
+
 - Matching `eventID` field set to the event ID
 - Speaker bios populated (not empty strings)
 - Speaker URLs present (LinkedIn, website, etc.)
@@ -178,6 +181,7 @@ grep -B1 -A3 '"id": 49' src/_data/sessions.json | grep eventID
 ```
 
 **Validation checklist:**
+
 - [ ] Every session ID in event's `sessionIDs` exists and has correct `eventID`
 - [ ] Speaker bios are not empty
 - [ ] Speaker URLs and photo URLs are present (not empty strings)
@@ -244,6 +248,7 @@ gh pr create \
 ```
 
 **PR title options:**
+
 - `Setup January 2027 event: ticket link & promotion`
 - `Promote January 2027 event: photo, checkout, redirects`
 
@@ -263,16 +268,16 @@ git worktree remove ../devdottalk-next-event
 
 ## Common Mistakes
 
-| Mistake | Fix |
-|---------|-----|
-| Forgetting to update `/tickets` or `/next-event` redirects | Both must change together; test both in browser before PR |
-| `sessionIDs` reference non-existent sessions | Grep `src/_data/sessions.json` to verify each ID exists |
-| Speaker bios are empty strings | Check session record; fill in before merge |
-| `photoUrl: "TODO"` left as placeholder | Update to an accessible photo album URL; re-build and spot-check |
-| Editing directly on main branch instead of worktree | Restart: clean up stray edits, create worktree, branch from main |
-| Skipping `mise test` or `mise build` | These catch data format errors; don't skip; fix failures before PR |
-| Previous event's 301 redirects are missing | Use the old `/next-event` destination for the extensionless-to-HTML and event-page 301 rules |
-| Merging PR before GitHub Actions passes | Always wait for build to succeed |
+| Mistake                                                    | Fix                                                                                          |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Forgetting to update `/tickets` or `/next-event` redirects | Both must change together; test both in browser before PR                                    |
+| `sessionIDs` reference non-existent sessions               | Grep `src/_data/sessions.json` to verify each ID exists                                      |
+| Speaker bios are empty strings                             | Check session record; fill in before merge                                                   |
+| `photoUrl: "TODO"` left as placeholder                     | Update to an accessible photo album URL; re-build and spot-check                             |
+| Editing directly on main branch instead of worktree        | Restart: clean up stray edits, create worktree, branch from main                             |
+| Skipping `mise test` or `mise build`                       | These catch data format errors; don't skip; fix failures before PR                           |
+| Previous event's 301 redirects are missing                 | Use the old `/next-event` destination for the extensionless-to-HTML and event-page 301 rules |
+| Merging PR before GitHub Actions passes                    | Always wait for build to succeed                                                             |
 
 ## Red Flags – STOP and Re-check
 
@@ -288,6 +293,7 @@ git worktree remove ../devdottalk-next-event
 ## Real-World Impact
 
 Shipping a new event promotes it immediately site-wide:
+
 - Ticket link goes live across all pages
 - Next event redirect points visitors to new event page
 - Past events remain accessible via permanent redirects
@@ -295,6 +301,7 @@ Shipping a new event promotes it immediately site-wide:
 - Build validation prevents broken redirects or malformed data reaching production
 
 Skipping validation causes:
+
 - Broken `/tickets` link (users can't buy tickets)
 - `/next-event` pointing to wrong page (traffic misdirected)
 - Missing speaker info (presenters lose visibility)

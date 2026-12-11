@@ -11,11 +11,13 @@
 ## When to Use This Skill
 
 ✅ **USE:**
+
 - New upcoming event needs promotion (photo album URL, ticketing checkout ID)
 - Coordinating `/tickets` and `/next-event` redirects
 - Multiple edits across events.json, sessions.json, staticwebapp.config.json
 
 ❌ **DON'T USE:**
+
 - One-word typo fix → direct commit
 - Rescheduling a talk → use readme.md reschedule runbook
 - Redirect update only → direct edit + spot-check
@@ -52,14 +54,14 @@
 
 ## Common Mistakes (Stop & Debug)
 
-| ❌ Mistake | ✅ Fix |
-|-----------|--------|
-| `sessionIDs` reference non-existent sessions | Grep sessions.json to verify each ID exists |
-| Speaker bios are empty strings | Update session record; fill bio in before merge |
-| `/tickets` redirects to wrong URL | Update both `/tickets` and `/next-event` as pair |
-| `photoUrl: "TODO"` left as placeholder | Update to an accessible photo album URL; re-build & spot-check |
-| `mise build` fails | Usually JSON error; check syntax in updated files |
-| `/next-event` still points to old event | Rebuild locally to verify staticwebapp.config.json changes |
+| ❌ Mistake                                   | ✅ Fix                                                         |
+| -------------------------------------------- | -------------------------------------------------------------- |
+| `sessionIDs` reference non-existent sessions | Grep sessions.json to verify each ID exists                    |
+| Speaker bios are empty strings               | Update session record; fill bio in before merge                |
+| `/tickets` redirects to wrong URL            | Update both `/tickets` and `/next-event` as pair               |
+| `photoUrl: "TODO"` left as placeholder       | Update to an accessible photo album URL; re-build & spot-check |
+| `mise build` fails                           | Usually JSON error; check syntax in updated files              |
+| `/next-event` still points to old event      | Rebuild locally to verify staticwebapp.config.json changes     |
 
 ## Commands Cheatsheet
 
@@ -107,12 +109,14 @@ git worktree remove ../devdottalk-next-event
 ## Real-World Impact
 
 **Doing it right:**
+
 - Ticket link goes live across site
 - Visitors directed to new event page
 - Speaker bios drive visibility
 - Build validation prevents production errors
 
 **Skipping steps:**
+
 - Broken `/tickets` = no ticket sales ❌
 - Wrong `/next-event` = traffic misdirected ❌
 - Missing speaker bios = presenters invisible ❌

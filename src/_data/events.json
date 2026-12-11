@@ -9,10 +9,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      73,
-      74
-    ],
+    "sessionIDs": [73, 74],
     "overview": ""
   },
   {
@@ -25,10 +22,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      71,
-      72
-    ],
+    "sessionIDs": [71, 72],
     "overview": ""
   },
   {
@@ -41,10 +35,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      69,
-      70
-    ],
+    "sessionIDs": [69, 70],
     "overview": ""
   },
   {
@@ -57,10 +48,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      46,
-      67
-    ],
+    "sessionIDs": [46, 67],
     "overview": "See how Sculpin turns Markdown and Twig templates into static HTML, from creating content to generating and deploying a site. Then explore what can go wrong when AI prototypes reach real users, including confusing prompts, technically correct but unhelpful answers, and assumptions challenged through testing. Together, the talks connect building technology with making it useful in practice."
   },
   {
@@ -74,10 +62,7 @@
     "locationAddress": "Hopefully somewhere nice!",
     "venueName": "Your favourite holiday spot",
     "isNoEventMonth": true,
-    "sessionIDs": [
-      65,
-      66
-    ],
+    "sessionIDs": [65, 66],
     "overview": "We are not having an event in August as we know many people will be on holiday - we hope you have a great break and we'll see you at the next one in September!"
   },
   {
@@ -91,10 +76,7 @@
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
     "isNoEventMonth": true,
-    "sessionIDs": [
-      63,
-      64
-    ],
+    "sessionIDs": [63, 64],
     "overview": ""
   },
   {
@@ -108,10 +90,7 @@
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
     "isNoEventMonth": true,
-    "sessionIDs": [
-      61,
-      62
-    ],
+    "sessionIDs": [61, 62],
     "overview": ""
   },
   {
@@ -124,10 +103,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      59,
-      60
-    ],
+    "sessionIDs": [59, 60],
     "overview": "AI can add confidence and complexity when working outside a familiar codebase, but production systems need more than a plausible answer. We’ll also explore how to evolve APIs and database models safely, preserve backward compatibility and build observability into live migrations."
   },
   {
@@ -140,10 +116,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      57,
-      58
-    ],
+    "sessionIDs": [57, 58],
     "overview": "Shipping software has never been easier—now the hard part is doing it right. Hear how AI changes the economics of product development when you're building for real customers in regulated markets, and discover the unglamorous bugs hiding in multi-tenant isolation that separate a smooth deployment from a serious incident. This is about moving beyond prototypes to production, where AI acceleration meets engineering judgment"
   },
   {
@@ -156,10 +129,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      55,
-      56
-    ],
+    "sessionIDs": [55, 56],
     "overview": "When a payment is waiting on a business event, replaying an old message can act on stale intent; learn how to persist deferred work in Kafka and re-decide it against current state. Then explore how to build software that sells now that LLMs have made building easier, with practical perspectives on reliable systems and commercial value."
   },
   {
@@ -172,10 +142,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      39,
-      54
-    ],
+    "sessionIDs": [39, 54],
     "overview": "What can judo teach us about handling setbacks and impostor syndrome in tech? Alongside that fresh perspective, follow the journey of a 3D game asset from modelling and texturing in Maya and Substance Painter to integration in Unity or Unreal Engine—and publishing as an asset pack."
   },
   {
@@ -188,10 +155,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      51,
-      52
-    ],
+    "sessionIDs": [51, 52],
     "lumaEventId": "evt-qWhmAIRv3KXkHdo",
     "overview": "Explore what it takes to move multi-agent LLM systems from prototype to production, including LangGraph, debuggability and graceful failure handling. Then uncover accessibility pitfalls in AI-generated frontend code and practical ways to review and test interfaces so they remain usable."
   },
@@ -205,10 +169,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      50,
-      78
-    ],
+    "sessionIDs": [50, 78],
     "lumaEventId": "evt-2RJGN81UiIB7HHn",
     "overview": "Attendees will discover two approaches to building structure where there's chaos. First, a live refactor showing how choosing the right boundaries for Flutter state makes applications easier to understand and maintain. Then, an alchemy masterclass in turning messy public datasets into gold—scraping, normalising, deduplicating, and modelling raw data with open-source tools. Both talks explore the craft of knowing where things belong."
   },
@@ -222,10 +183,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      48,
-      47
-    ],
+    "sessionIDs": [48, 47],
     "overview": "This event explores what happens when ambitious ideas meet the realities of building software. Hear how JarvisOS evolved from an offline AI concept into a more purposeful project, as a team of three speakers shares lessons from experimentation, teamwork and setbacks. Katy Ereira then shares her experience as a software engineer and speaker, including the surprising connections between knitting, programming and the craft of writing reliable software."
   },
   {
@@ -238,10 +196,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      45,
-      77
-    ],
+    "sessionIDs": [45, 77],
     "overview": "Join us for an evening about building technology that works for real people and stays safe to change. Explore how making user needs visible can improve alignment, team design, and flow, then hear candid lessons from putting AI products in front of diverse users. Finish with a short, honest talk on hidden technical debt, N+1 API calls, and designing software that remains easy to change as it scales."
   },
   {
@@ -254,10 +209,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      43,
-      44
-    ],
+    "sessionIDs": [43, 44],
     "overview": "This event explores real-world architectural lessons of building a commercial-grade Rust system on constrained hardware, followed by a look at why most AI systems are failing, and how you can build one that won't."
   },
   {
@@ -271,10 +223,7 @@
     "locationAddress": "Hopefully somewhere nice!",
     "venueName": "Your favourite holiday spot",
     "isNoEventMonth": true,
-    "sessionIDs": [
-      41,
-      42
-    ],
+    "sessionIDs": [41, 42],
     "overview": "We are not having an event in August as we know many people will be on holiday - we hope you have a great break and we'll see you at the next one in September!"
   },
   {
@@ -288,9 +237,7 @@
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
     "isCancelled": true,
-    "sessionIDs": [
-      40
-    ],
+    "sessionIDs": [40],
     "overview": "This event features a practical talk on 3D game asset creation and a collaborative Lean Coffee session, where attendees can suggest topics, vote, and discuss what matters most to the community."
   },
   {
@@ -304,9 +251,7 @@
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room PG22, Poole House",
     "isCancelled": true,
-    "sessionIDs": [
-      38
-    ],
+    "sessionIDs": [38],
     "overview": "This is a collab with the [B2600 Cybersecurity community](https://www.bournemouth2600.org/).\n\nAttendees will participate in a no pressure, hands-on cybersecurity AI vibe coding challenge. No experience of cybersecurity or software development is required.\n\nHowever if you do have experience in either, we would love to have you there to help mentor and support others as they learn and explore the challenge. The event will be a fun and relaxed way to learn about cybersecurity concepts and how AI can be used in this space.\n\n**If you have access to a laptop, please bring it along to participate in the coding challenge. If not, don't worry - you can still join in and learn!**"
   },
   {
@@ -319,10 +264,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      36,
-      37
-    ],
+    "sessionIDs": [36, 37],
     "overview": "This event explores how AI can accelerate learning and skill growth in teams, alongside practical ways to simplify day-to-day developer setup. Attendees will gain real examples of AI-supported development and a clear approach to managing tools, tasks, and runtimes consistently across projects."
   },
   {
@@ -335,10 +277,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      35,
-      34
-    ],
+    "sessionIDs": [35, 34],
     "overview": "Attendees will explore practical geospatial concepts and tools, then see a real incident case study showing how teams can prepare, respond, and improve after major production issues."
   },
   {
@@ -351,10 +290,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      33,
-      32
-    ],
+    "sessionIDs": [33, 32],
     "overview": "This event covers building a privacy-first agentic mobile OS and shares practical lessons on how management experience can help you grow as an engineer."
   },
   {
@@ -367,10 +303,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room PG22, Poole House",
-    "sessionIDs": [
-      28,
-      27
-    ],
+    "sessionIDs": [28, 27],
     "overview": "This event is packed with practical game development advice, from the key decisions that help you finish game jams faster to smart ways to build an audience and work with marketing while you ship."
   },
   {
@@ -383,10 +316,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      26,
-      25
-    ],
+    "sessionIDs": [26, 25],
     "overview": "In this event, attendees will hear how to cut through AI hype with a practical automation framework, plus how to make websites easier to evolve using feature isolation without a full rebuild."
   },
   {
@@ -399,9 +329,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      24
-    ],
+    "sessionIDs": [24],
     "overview": "A fun and social end-of-year session where everyone can take part in a general knowledge quiz and celebrate together."
   },
   {
@@ -414,10 +342,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      23,
-      22
-    ],
+    "sessionIDs": [23, 22],
     "overview": "This event blends humour and hard lessons, exploring the human side of software engineering through a sitcom lens and reflecting on bugs from the Post Office Horizon system and what teams can learn from them."
   },
   {
@@ -430,11 +355,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room PG22, Poole House",
-    "sessionIDs": [
-      21,
-      20,
-      19
-    ],
+    "sessionIDs": [21, 20, 19],
     "overview": "Attendees will hear short, practical talks on improving developer environments with Nix, using domain-specific languages to simplify complex problems, and building better collaboration between product managers and developers."
   },
   {
@@ -447,9 +368,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      18
-    ],
+    "sessionIDs": [18],
     "overview": "A deep dive into developer experience, covering how to test complex end-to-end flows effectively and how .NET Aspire and OpenTelemetry can make integration testing and local development smoother."
   },
   {
@@ -462,10 +381,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      17,
-      16
-    ],
+    "sessionIDs": [17, 16],
     "overview": "This event focuses on managing change and growth, with insights on helping people adopt new tools and a real-world case study on evolving service boundaries and architecture over time."
   },
   {
@@ -478,9 +394,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      15
-    ],
+    "sessionIDs": [15],
     "overview": "A collaborative and relaxed community night featuring a fun general knowledge quiz with the Re:connect conference."
   },
   {
@@ -493,10 +407,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      14,
-      13
-    ],
+    "sessionIDs": [14, 13],
     "overview": "Attendees will explore the current open-source AI landscape and hear real stories and advice on pathways into the tech industry."
   },
   {
@@ -509,10 +420,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      12,
-      11
-    ],
+    "sessionIDs": [12, 11],
     "overview": "This event highlights practical engineering approaches, from applying Clean Architecture in Salesforce to using OpenTelemetry to make application observability easier."
   },
   {
@@ -525,11 +433,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "81 Grove Road, Bournemouth, BH1 3AH",
     "venueName": "Cottonwood Hotel, Bournemouth",
-    "sessionIDs": [
-      10,
-      9,
-      8
-    ],
+    "sessionIDs": [10, 9, 8],
     "overview": "A varied event covering modern PHP, the real ups and downs of building a YouTube channel, and practical strategies for landing a tech role without a computer science degree."
   },
   {
@@ -542,10 +446,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      7,
-      6
-    ],
+    "sessionIDs": [7, 6],
     "overview": "In this event, attendees will hear how agentic AI is shaping the future of automation and get practical guidance on navigating today’s changing tech hiring market."
   },
   {
@@ -558,10 +459,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      5,
-      4
-    ],
+    "sessionIDs": [5, 4],
     "overview": "This event shares lessons from building a city-based maze game with open tools, alongside a candid look at scaling teams and systems through a domain-driven design transformation."
   },
   {
@@ -574,11 +472,7 @@
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [
-      3,
-      2,
-      1
-    ],
+    "sessionIDs": [3, 2, 1],
     "overview": "A strong kickoff event featuring a student perspective on breaking into tech, practical microservice design with REPR, and lessons learned from building a vertiport automation platform."
   }
 ]
