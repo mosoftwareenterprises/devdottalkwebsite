@@ -6,6 +6,17 @@ function hasMarkOliverFirstSpeaker(session) {
 }
 
 describe("past sessions ordering", () => {
+  it("moves December 2026 sessions out of upcoming and into past sessions", () => {
+    const { pastEvents, upcomingEvents } = loadSessions();
+
+    expect(
+      pastEvents.filter((session) => session.eventID === 24).map((s) => s.id)
+    ).toEqual([50, 78]);
+    expect(upcomingEvents.some((session) => session.eventID === 24)).toBe(
+      false
+    );
+  });
+
   it("sorts past sessions by id ascending", () => {
     const { pastEvents } = loadSessions();
     for (let i = 1; i < pastEvents.length; i++) {

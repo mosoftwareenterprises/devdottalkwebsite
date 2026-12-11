@@ -37,7 +37,7 @@ Promote a new upcoming event on the {dev.talk} website by updating event records
          ▼
 ┌─ Update Event Data Files ───────────────────┐
 │  1. src/_data/events.json (album, checkout) │
-│  2. src/_data/sessions.json (verify links)  │
+│  2. src/_data/sessions.json (status, links) │
 │  3. src/staticwebapp.config.json (redirects)│
 └────────┬──────────────────────────────────────┘
          ▼
@@ -126,14 +126,14 @@ Locate the event by ID or add it. Update/set these fields:
 
 **File 2: `src/_data/sessions.json`**
 
+Before changing `/next-event`, use its existing destination to find the previous event in `src/_data/events.json`. Set `status` to `"past"` for every session whose `eventID` matches that event's ID when promoting the new event. Preserve each session's other fields and leave sessions assigned to other events or `eventID: 0` unchanged. This moves the previous event's sessions out of upcoming listings immediately, even if its event date has not passed.
+
 Verify every session in the event's `sessionIDs` has:
 
 - Matching `eventID` field set to the event ID
 - Speaker bios populated (not empty strings)
 - Speaker URLs present (LinkedIn, website, etc.)
 - Speaker photo URLs accessible
-
-**No changes needed** unless sessions are new or speaker info is incomplete.
 
 **File 3: `src/staticwebapp.config.json`**
 
@@ -183,6 +183,7 @@ grep -B1 -A3 '"id": 49' src/_data/sessions.json | grep eventID
 **Validation checklist:**
 
 - [ ] Every session ID in event's `sessionIDs` exists and has correct `eventID`
+- [ ] Every session assigned to the previous `/next-event` event has `status: "past"`; new event sessions remain upcoming
 - [ ] Speaker bios are not empty
 - [ ] Speaker URLs and photo URLs are present (not empty strings)
 - [ ] Event photo album URL is accessible and is not `"TODO"`
