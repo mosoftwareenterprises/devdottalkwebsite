@@ -110,6 +110,16 @@
       "statusCode": 301
     },
     {
+      "route": "/2027-january-location-info",
+      "redirect": "/2027-january-location-info.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/2027-january-location-info.html",
+      "redirect": "/2027-january-location-info.html",
+      "statusCode": 301
+    },
+    {
       "route": "/tickets",
       "redirect": "https://lu.ma/6xshksmf",
       "statusCode": 302

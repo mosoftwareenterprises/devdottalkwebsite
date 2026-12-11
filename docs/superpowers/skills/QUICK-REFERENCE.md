@@ -30,7 +30,7 @@
 3. Update files:
    • src/_data/events.json (photo URL, checkout ID)
    • src/_data/sessions.json (verify sessionIDs exist + speaker bios)
-   • src/staticwebapp.config.json (update /tickets AND /next-event)
+   • src/staticwebapp.config.json (update /tickets and /next-event; add both current event 301 rules)
    ↓
 4. Verify data consistency (grep to confirm links)
    ↓
@@ -45,6 +45,7 @@
 
 🚫 **MUST CREATE WORKTREE FIRST** – prevents concurrent edits
 🚫 **MUST UPDATE /tickets AND /next-event TOGETHER** – both redirects
+🚫 **MUST ADD BOTH CURRENT EVENT 301 RULES** – redirect the extensionless URL to `.html` and follow the existing `.html` event-page pattern
 🚫 **MUST RUN mise test + mise build** – catches JSON/Nunjucks errors
 🚫 **MUST SPOT-CHECK IN BROWSER** – verify redirects actually work
 🚫 **MUST WAIT FOR GITHUB ACTIONS** – don't merge before build passes

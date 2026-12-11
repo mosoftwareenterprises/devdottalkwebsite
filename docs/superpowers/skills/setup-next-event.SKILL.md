@@ -146,12 +146,20 @@ Update the redirects section:
   "route": "/next-event",
   "redirect": "/2027-january-location-info.html",
   "statusCode": 302
+},
+{
+  "route": "/2027-january-location-info",
+  "redirect": "/2027-january-location-info.html",
+  "statusCode": 301
+},
+{
+  "route": "/2027-january-location-info.html",
+  "redirect": "/2027-january-location-info.html",
+  "statusCode": 301
 }
 ```
 
-**Rule:** `/tickets` points to the Luma ticketing URL; `/next-event` points to the event page URL.
-
-**Do NOT add** self-redirects for past events yet (only add after event date passes).
+**Rule:** `/tickets` points to the Luma ticketing URL; `/next-event` points to the event page URL. When promoting the event, add both 301 rules: the extensionless URL redirects to the `.html` page, and the `.html` URL follows the existing event-page redirect pattern. Do not wait until after the event.
 
 ### 4. Verify Data Consistency
 
@@ -197,6 +205,8 @@ mise start         # Serves at http://localhost:8080 with live reload
 2. **Redirects work:**
    - `/tickets` → Luma checkout URL
    - `/next-event` → event page
+   - The extensionless event URL returns 301 to the `.html` page, which remains accessible
+   - The `.html` event page has its 301 rule in the deployed configuration
 
 3. **Upcoming events list:** http://localhost:8080/
    - January 2027 event appears at top of upcoming
@@ -260,7 +270,7 @@ git worktree remove ../devdottalk-next-event
 | `photoUrl: "TODO"` left as placeholder | Update to real HTTPS URL; re-build and spot-check |
 | Editing directly on main branch instead of worktree | Restart: clean up stray edits, create worktree, branch from main |
 | Skipping `mise test` or `mise build` | These catch data format errors; don't skip; fix failures before PR |
-| Old event's self-redirect added before event date passes | Wait until event becomes past to add self-redirects |
+| Current event's 301 redirects are missing | Add the extensionless-to-HTML and event-page 301 rules when promoting the event |
 | Merging PR before GitHub Actions passes | Always wait for build to succeed |
 
 ## Red Flags – STOP and Re-check
@@ -270,6 +280,7 @@ git worktree remove ../devdottalk-next-event
 - Event page 404 or renders with "coming soon" despite sessions linked
 - `/tickets` redirects to wrong URL or 404s
 - `/next-event` still points to old event after build
+- The current event page's 301 rule is missing or the page is inaccessible
 - Speaker card shows empty bio or missing image
 - **Any of these = revert changes and debug before creating PR**
 
