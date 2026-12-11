@@ -111,13 +111,13 @@
     "date": "2027-04-28",
     "displayDate": "April 28th 2027",
     "url": "/2027-april-location-info.html",
-    "title": "{dev.talk} - The one in April",
+    "title": "{dev.talk} - The One Where Building Fast Meets Building Carefully",
     "photoUrl": "TODO",
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
     "sessionIDs": [57, 58],
-    "overview": "This event is in planning, we are looking for a 2nd speaker."
+    "overview": "Shipping software has never been easier—now the hard part is doing it right. Hear how AI changes the economics of product development when you're building for real customers in regulated markets, and discover the unglamorous bugs hiding in multi-tenant isolation that separate a smooth deployment from a serious incident. This is about moving beyond prototypes to production, where AI acceleration meets engineering judgment"
   },
   {
     "id": 27,
