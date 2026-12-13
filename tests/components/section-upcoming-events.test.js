@@ -234,7 +234,7 @@ describe("index upcoming events section", () => {
     expect(html).toContain("Fictional Meetup Experience");
   });
 
-  it("renders no-event months with summer break messaging", () => {
+  it("renders no-event months with take a break messaging", () => {
     const html = renderTemplate(templatePath, {
       events: {
         upcoming: [
@@ -260,7 +260,7 @@ describe("index upcoming events section", () => {
     expect(html).toContain("event-item--no-event");
     expect(html).toContain("event-status--no-event");
     expect(html).toMatch(
-      /<b>July 2027<\/b>\s*<span class="event-status event-status--no-event">☀️ We pause events in summer to give everyone a chance to touch grass\.<\/span>/
+      /<b>July 2027<\/b>\s*<span class="event-status event-status--no-event">We pause events at busy times to give everyone a chance to get in touch with loved ones and perhaps touch grass\.<\/span>/
     );
   });
 

@@ -1,7 +1,7 @@
 ---
 layout: layout
 title: "{dev.talk} - December 2027"
-description: "Event details for {dev.talk} December 2027 - The one where we celebrate together"
+description: "Event details for {dev.talk} December 2027 - NO EVENT IN DECEMBER - The one where we all spend time with loved ones"
 includeBlueskyPosts: true
 hideNextEventBanner: true
 hideMainLogo: false

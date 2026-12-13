@@ -67,7 +67,7 @@
   },
   {
     "id": 74,
-    "eventID": 36,
+    "eventID": 0,
     "title": "Lean Coffee Session",
     "duration": 45,
     "description": "This is a Lean Coffee session hosted by Mark Oliver. Lean Coffee is a participant-led format where attendees suggest topics, vote on what matters most, and discuss them in focused, timed rounds. It is interactive by design, so your participation is what makes the session valuable. [Learn how Lean Coffee works](https://agilecoffee.com/leancoffee/).",
@@ -89,7 +89,7 @@
   },
   {
     "id": 73,
-    "eventID": 36,
+    "eventID": 0,
     "title": "First December session",
     "duration": 45,
     "description": "We are looking for a speaker for this session. If you are interested in speaking at this event, please get in touch with us.",

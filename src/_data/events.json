@@ -4,13 +4,14 @@
     "date": "2027-12-29",
     "displayDate": "December 29th 2027",
     "url": "/2027-december-location-info.html",
-    "title": "{dev.talk} - The one where we celebrate together",
+    "title": "NO EVENT IN DECEMBER - The one where we all spend time with loved ones",
     "photoUrl": "TODO",
-    "locationName": "Bournemouth University",
-    "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
-    "venueName": "Room K101, Kimmeridge House",
-    "sessionIDs": [73, 74],
-    "overview": ""
+    "locationName": "Holidays",
+    "locationAddress": "Hopefully somewhere cosy!",
+    "venueName": "Your favourite spot",
+    "isNoEventMonth": true,
+    "sessionIDs": [],
+    "overview": "We are not having an event in December as we know many people will be on holiday - we hope you have a great break and we'll see you at the next one in January!"
   },
   {
     "id": 35,
