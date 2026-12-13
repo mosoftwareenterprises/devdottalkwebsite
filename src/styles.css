@@ -1346,29 +1346,109 @@ div[style*="position:relative;display:block;line-height:0"] {
   }
 }
 
+.reactions-section {
+  container-type: inline-size;
+}
+
 .reactions-list {
-  padding-left: 20px;
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@container (min-width: 600px) {
+  .reactions-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .reactions-list li {
-  margin-bottom: 10px;
+  background: linear-gradient(180deg, #fcfcfc 0%, #f2f2f2 100%);
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 10px 14px;
+}
+
+.reaction-quote {
+  background: linear-gradient(180deg, #f4f8fc 0%, #eaf2fa 100%);
+  border: 1px solid #b7ccdf;
+  border-left: 4px solid #4f7ea7;
+  border-radius: 8px;
+  color: #1f364d;
+  margin: 0;
+  padding: 10px 12px 10px 44px;
+  position: relative;
+}
+
+.reaction-quote::before {
+  color: #4f7ea7;
+  content: "\201C";
+  font-size: 3rem;
+  font-style: normal;
+  left: 10px;
+  line-height: 1;
+  position: absolute;
+  top: 4px;
+}
+
+.reaction-quote::after {
+  background: #eaf2fa;
+  border-bottom: 1px solid #b7ccdf;
+  border-right: 1px solid #b7ccdf;
+  bottom: -7px;
+  content: "";
+  height: 12px;
+  left: 22px;
+  position: absolute;
+  transform: rotate(45deg);
+  width: 12px;
+}
+
+.reaction-quote p {
+  margin: 0;
+  font-style: italic;
+}
+
+.reaction-footer {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.reaction-attribution {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .reaction-date {
   font-style: italic;
-  font-size: 0.75em;
+  font-size: 0.875em;
 }
 
 .reaction-commenter {
-  font-weight: 700;
+  font-weight: 600;
+  font-style: normal;
 }
 
 .reaction-link {
   align-items: center;
+  color: #0d5f66;
   display: inline-flex;
   font-weight: 700;
   min-height: 44px;
   text-underline-offset: 2px;
+  font-size: 0.875em;
 }
 
 .reaction-link:focus-visible {

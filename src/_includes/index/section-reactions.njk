@@ -7,10 +7,11 @@
     {% for comment in comments | sort(true, false, "commentDate") %}
     {% if loop.index <= 6 %}
     <li>
-      <p>"{{ comment.commentText | escape }}"
-        - <span class="reaction-commenter">{{ comment.commenter | escape }}</span><span class="reaction-date"> - {{ comment.commentDate | escape }}</span>
-        <a class="reaction-link" href="{{ comment.commentLink | escape }}" target="_blank" rel="noopener noreferrer">Read in full...</a>
-      </p>
+      <blockquote class="reaction-quote"><p>{{ comment.commentText | escape }}</p></blockquote>
+      <div class="reaction-footer">
+        <span class="reaction-attribution">- <span class="reaction-commenter">{{ comment.commenter | escape }}</span><span class="reaction-date"> - {{ comment.commentDate | escape }}</span></span>
+        <a class="reaction-link" href="{{ comment.commentLink | escape }}" target="_blank" rel="noopener noreferrer">more...</a>
+      </div>
     </li>
     {% endif %}
     {% endfor %}

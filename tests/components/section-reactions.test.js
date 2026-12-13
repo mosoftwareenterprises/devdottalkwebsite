@@ -26,20 +26,30 @@ describe("attendee comments section", () => {
     const items = document.querySelectorAll(".reactions-list li");
 
     expect(items).toHaveLength(2);
-    expect(items[0].textContent.replace(/\s+/g, " ").trim()).toContain(
-      '"A great event!" - Alex Example - 2026-03-19 Read in full...'
+    expect(items[0].querySelector("blockquote").textContent.trim()).toBe(
+      "A great event!"
     );
     expect(items[0].querySelectorAll("br")).toHaveLength(0);
     expect(items[0].querySelector(".reaction-date").textContent).toContain(
       "2026-03-19"
     );
+    const attribution = items[0].querySelector(".reaction-attribution");
+    expect(attribution).not.toBeNull();
+    expect(attribution.querySelector(".reaction-commenter").textContent).toBe(
+      "Alex Example"
+    );
+    expect(attribution.querySelector(".reaction-date").textContent).toContain(
+      "2026-03-19"
+    );
     expect(items[0].querySelector(".reaction-link").getAttribute("href")).toBe(
       "https://example.com/first"
     );
-    expect(items[1].textContent.replace(/\s+/g, " ").trim()).toMatch(
-      /^"Looking forward to the next one\." -/
+    expect(items[1].querySelector("blockquote").textContent.trim()).toBe(
+      "Looking forward to the next one."
     );
-    expect(items[1].querySelector(".reaction-date").textContent.trim()).toBe("-");
+    expect(items[1].querySelector(".reaction-date").textContent.trim()).toBe(
+      "-"
+    );
     expect(items[1].querySelector(".reaction-link").getAttribute("href")).toBe(
       "https://example.com/second"
     );
@@ -64,13 +74,15 @@ describe("attendee comments section", () => {
     const document = new JSDOM(html).window.document;
     const items = [...document.querySelectorAll(".reactions-list li")];
 
-    expect(items.map((item) => item.querySelector("p").textContent)).toEqual([
-      expect.stringContaining('"Newest"'),
-      expect.stringContaining('"Newer first"'),
-      expect.stringContaining('"Newer second"'),
-      expect.stringContaining('"Older"'),
-      expect.stringContaining('"Undated first"'),
-      expect.stringContaining('"Undated second"'),
+    expect(
+      items.map((item) => item.querySelector("blockquote").textContent.trim())
+    ).toEqual([
+      "Newest",
+      "Newer first",
+      "Newer second",
+      "Older",
+      "Undated first",
+      "Undated second",
     ]);
   });
 
