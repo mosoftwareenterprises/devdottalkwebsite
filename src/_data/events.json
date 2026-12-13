@@ -31,13 +31,13 @@
     "date": "2027-10-27",
     "displayDate": "October 27th 2027",
     "url": "/2027-october-location-info.html",
-    "title": "{dev.talk} - The one with the spoooky season",
+    "title": "{dev.talk} - The One With Agents, Architecture and the Skills Worth Learning",
     "photoUrl": "TODO",
     "locationName": "Bournemouth University",
     "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
     "venueName": "Room K101, Kimmeridge House",
     "sessionIDs": [69, 70],
-    "overview": ""
+    "overview": "Explore the building blocks and trade-offs behind modern AI agents, from RAG and MCP to Agent2Agent, and learn how to avoid unnecessary complexity. We'll also consider which hard skills remain valuable when AI can generate everything from microservices to user interfaces."
   },
   {
     "id": 33,
