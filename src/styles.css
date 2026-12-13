@@ -1354,11 +1354,19 @@ div[style*="position:relative;display:block;line-height:0"] {
   margin-bottom: 10px;
 }
 
+.reaction-date {
+  font-style: italic;
+  font-size: 0.75em;
+}
+
+.reaction-commenter {
+  font-weight: 700;
+}
+
 .reaction-link {
   align-items: center;
   display: inline-flex;
   font-weight: 700;
-  margin-top: 6px;
   min-height: 44px;
   text-underline-offset: 2px;
 }

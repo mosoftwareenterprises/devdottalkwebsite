@@ -8,7 +8,7 @@ Production website at [https://devdottalk.uk](https://devdottalk.uk)
 
 ## Attendee comments
 
-Edit [the comments data](src/_data/comments.json) to add or update homepage comments. Each entry has `commentText`, `commentLink`, `commenter`, and `commentDate` fields. Dates are displayed exactly as entered; leave names or dates empty until they are known.
+Edit [the comments data](src/_data/comments.json) to add or update homepage comments. Each entry has `commentText`, `commentLink`, `commenter`, and `commentDate` fields. Enter dates as `YYYY-MM-DD`; the six newest comments appear on the homepage, with undated comments last. Leave names or dates empty until they are known.
 
 ## Mise Tasks
 
