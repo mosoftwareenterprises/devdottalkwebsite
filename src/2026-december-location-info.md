@@ -7,7 +7,7 @@ hideNextEventBanner: true
 hideMainLogo: false
 templateEngineOverride: njk,md
 permalink: 2026-december-location-info.html
-showVenueSection: false
+showVenueSection: true
 eventId: 24
 ---
 
