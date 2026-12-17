@@ -88,11 +88,10 @@
           </div>
         </div>
 
-        {% set defaultEventId = 'evt-2RJGN81UiIB7HHn' %}
         {% if currentPageEvent and currentPageEvent.lumaEventId %}
           {% set ticketSystemEventId = currentPageEvent.lumaEventId %}
-        {% else %}
-          {% set ticketSystemEventId = defaultEventId %}
+        {% elif events and events.nextTicketed %}
+          {% set ticketSystemEventId = events.nextTicketed.lumaEventId %}
         {% endif %}
         {% include "floating-register-button.njk" %}
     

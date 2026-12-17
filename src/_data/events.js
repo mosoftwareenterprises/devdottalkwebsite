@@ -83,11 +83,15 @@ export default () => {
   const past = enriched.filter((e) => e.status === "past").reverse();
   const upcoming = enriched.filter((e) => e.status === "upcoming");
 
+  // earliest upcoming event with a Luma ID; used for site-wide ticketing
+  const nextTicketed = upcoming.find((e) => e.lumaEventId) || null;
+
   // export multiple collections so templates can pick what they need
   return {
     all: enriched,
     past,
     upcoming,
+    nextTicketed,
     findById: (id) => enriched.find((event) => event.id === Number(id)) || null,
   };
 };

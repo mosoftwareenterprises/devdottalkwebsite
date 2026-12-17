@@ -113,9 +113,12 @@ Locate the event by ID or add it. Update/set these fields:
   "locationAddress": "Talbot Campus, Fern Barrow, Poole, Dorset, BH12 5BB",
   "venueName": "Room K101, Kimmeridge House",
   "sessionIDs": [49, 50],
+  "lumaEventId": "evt-XXXXX",
   "overview": "Event description goes here"
 }
 ```
+
+`lumaEventId` drives the floating ticket button. Event pages use their own event's ID; the homepage and other pages use the earliest upcoming event with a `lumaEventId` (`events.nextTicketed`). Never hard-code a checkout ID in `src/_includes/layout.njk`.
 
 **Critical checks:**
 
@@ -187,7 +190,7 @@ grep -B1 -A3 '"id": 49' src/_data/sessions.json | grep eventID
 - [ ] Speaker bios are not empty
 - [ ] Speaker URLs and photo URLs are present (not empty strings)
 - [ ] Event photo album URL is accessible and is not `"TODO"`
-- [ ] Checkout ID matches Luma event
+- [ ] `lumaEventId` is set on the event and matches the Luma event (the `/tickets` slug and checkout ID refer to the same event)
 
 ### 5. Validate Build & Runtime
 
@@ -218,8 +221,8 @@ mise start         # Serves at http://localhost:8080 with live reload
    - No broken links or missing speaker cards
 
 4. **Floating ticket button:**
-   - Bottom right corner shows correct checkout ID
-   - Clicking opens Luma checkout
+   - On the homepage and the new event page, `data-luma-event-id` in the built HTML (`_site/index.html`) equals the new event's `lumaEventId`
+   - Clicking opens Luma checkout for the new event
 
 5. **Photo album:** Open the album URL. When the event appears in the previous events list, check its Photos link opens the album; `photoUrl` does not display an image.
 

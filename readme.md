@@ -122,7 +122,7 @@ Use this monthly checklist to keep event updates complete.
 - [ ] Confirm the page wiring still works: `events.findById(eventId)`, `currentEvent.sessionIDs`, and `eventVenues.findByEvent(currentEvent)`.
 - [ ] If using a new venue, add an include under `src/_includes/venues/` and map it in `src/_includes/venue-details.njk`.
 - [ ] Update ticketing links:
-  - `ticketSystemEventId` in `src/_includes/layout.njk`
+  - `lumaEventId` (`evt-...`) on the event in `src/_data/events.json`. The floating ticket button on pages without an `eventId` (e.g. the homepage) uses the earliest upcoming event that has a `lumaEventId` (`events.nextTicketed`); do not hard-code an ID in `src/_includes/layout.njk`
   - `/tickets` redirect in `src/staticwebapp.config.json`
   - `/next-event` redirect in `src/staticwebapp.config.json`
 - [ ] When an event becomes past, add its event-page URL to `src/staticwebapp.config.json` as a permanent self-redirect (`route` and `redirect` use the same URL, with status code `301`) so the historical link stays stable.
