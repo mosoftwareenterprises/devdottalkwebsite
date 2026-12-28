@@ -6,6 +6,7 @@ import { isAllocatedSession } from "../sessions/allocated-session.js";
 import {
   escapeHtml,
   getEventLabels,
+  hasSourceAsset,
   imageDataUri,
   isPlaceholderSpeaker,
   writeFileIfChanged,
@@ -218,6 +219,8 @@ export async function generateEventHeroImages({
       deviceScaleFactor: SCALE,
     });
     for (const [index, record] of records.entries()) {
+      if (await hasSourceAsset(relativePaths[index], sourceRoot)) continue;
+
       const outputPath = path.join(outputRoot, relativePaths[index]);
       console.log(`Generating event hero image for ${outputPath}`);
       await fs.mkdir(path.dirname(outputPath), { recursive: true });

@@ -30,8 +30,8 @@ Feature image-generation hooks are registered from `.eleventy.js`.
 Committed source images live in `src/assets/images/`. Public image URLs remain
 under `/images/...`, Eleventy copies the source assets to that public path,
 and generated speaker-card and event-hero images are written to
-`_site/images/...`. `.tilecache/` is cache/output state, not a source asset
-location.
+`_site/images/...` only when no committed source image has the same public
+path. `.tilecache/` is cache/output state, not a source asset location.
 
 ## Attendee comments
 

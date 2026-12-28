@@ -73,6 +73,17 @@ export async function imageDataUri(imagePath, sourceRoot) {
   }
 }
 
+// Committed artwork wins over generated images that share its public path.
+export async function hasSourceAsset(publicPath, sourceRoot) {
+  try {
+    await fs.access(path.join(sourceRoot, "assets", publicPath));
+    return true;
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    return false;
+  }
+}
+
 export async function writeFileIfChanged(outputPath, content) {
   let existing;
   try {
@@ -155,6 +166,10 @@ export function getSpeakerCardRecords(sessions, events) {
   return records;
 }
 
+function speakerCardPublicPath(record) {
+  return `images/${record.year}/${record.monthFolder}/${record.speakerPosition} Speaker image - ${record.month} ${record.year}.png`;
+}
+
 export async function speakerCardHtml(record, sourceRoot, cardCss = "") {
   const image = await imageDataUri(record.image, sourceRoot);
   const imageMarkup = image
@@ -222,22 +237,16 @@ export async function generateSpeakerCardImages({
       deviceScaleFactor: 1,
     });
     for (const record of records) {
-      const outputDirectory = path.join(
-        outputRoot,
-        "images",
-        record.year,
-        record.monthFolder
-      );
-      const filename = `${record.speakerPosition} Speaker image - ${record.month} ${record.year}.png`;
-      console.log(
-        `Generating speaker card image for ${path.join(outputDirectory, filename)}`
-      );
-      await fs.mkdir(outputDirectory, { recursive: true });
+      const publicPath = speakerCardPublicPath(record);
+      if (await hasSourceAsset(publicPath, sourceRoot)) continue;
+
+      const outputPath = path.join(outputRoot, publicPath);
+      console.log(`Generating speaker card image for ${outputPath}`);
+      await fs.mkdir(path.dirname(outputPath), { recursive: true });
       await page.setContent(
         await speakerCardHtml(record, sourceRoot, cardCss),
         { waitUntil: "load" }
       );
-      const outputPath = path.join(outputDirectory, filename);
       const image = await page.locator(".speaker-card-export").screenshot();
       await writeFileIfChanged(outputPath, image);
     }
@@ -245,8 +254,5 @@ export async function generateSpeakerCardImages({
     await browser.close();
   }
 
-  return records.map(
-    (record) =>
-      `images/${record.year}/${record.monthFolder}/${record.speakerPosition} Speaker image - ${record.month} ${record.year}.png`
-  );
+  return records.map(speakerCardPublicPath);
 }

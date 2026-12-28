@@ -80,7 +80,7 @@ Eleventy copies static assets explicitly:
 | [src/features/](src/features/)                           | Feature pages and browser assets, including event location pages       |
 | [src/features/site/partials/layout.njk](src/features/site/partials/layout.njk) | Base HTML layout and site-wide components               |
 | [.eleventy.js](.eleventy.js)                             | Config: image processing, markdown anchors, passthrough copy           |
-| [src/styles.css](src/styles.css)                         | Main stylesheet                                                        |
+| [src/styles.css](src/styles.css)                         | Global stylesheet                                                      |
 | [src/features/community/bluesky.js](src/features/community/bluesky.js) | Bluesky social feed embed script                          |
 | [staticwebapp.config.json](src/staticwebapp.config.json) | Azure SWA redirects & SPA fallback                                     |
 
@@ -114,7 +114,7 @@ Eleventy copies static assets explicitly:
 - **Data formats**: Use the existing shared data files for events and sessions; avoid introducing new data patterns.
 - **Markdown content**: Use `.md` or `.njk`; markdown-it-anchor auto-generates heading anchors
 - **Bluesky feed**: Include `includeBlueskyPosts: true` in frontmatter to load 3 posts
-- **Styling**: All CSS must be in [src/styles.css](src/styles.css). Do NOT use inline `style` attributes in templates or markdown. Create new CSS classes instead and apply them via `class` attributes.
+- **Styling**: Global site styles belong in [src/styles.css](src/styles.css); feature CSS stays adjacent to the owning feature; `src/features/events/event-hero/event-hero.css` is private to generated event hero images. Do NOT use inline `style` attributes in templates or markdown. Create new CSS classes instead and apply them via `class` attributes.
 
 ## Testing & Validation
 

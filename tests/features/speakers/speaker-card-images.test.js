@@ -158,6 +158,46 @@ describe("speaker-card PNG generator", () => {
     expect(metadata.height).toBe(792);
   });
 
+  it("does not overwrite a committed source image", async () => {
+    const root = await fs.mkdtemp(
+      path.join(os.tmpdir(), "speaker-cards-committed-")
+    );
+    const sourceRoot = path.join(root, "src");
+    const outputRoot = path.join(root, "site");
+    const publicPath =
+      "images/2026/november/First Speaker image - November 2026.png";
+    const sourceFile = path.join(sourceRoot, "assets", publicPath);
+    const outputFile = path.join(outputRoot, publicPath);
+    const cssPath = "features/speakers/speaker-card.css";
+    try {
+      for (const file of [sourceFile, outputFile]) {
+        await fs.mkdir(path.dirname(file), { recursive: true });
+        await fs.writeFile(file, "committed artwork");
+      }
+      await fs.mkdir(path.dirname(path.join(sourceRoot, cssPath)), {
+        recursive: true,
+      });
+      await fs.copyFile(
+        path.join("src", cssPath),
+        path.join(sourceRoot, cssPath)
+      );
+
+      const files = await generateSpeakerCardImages({
+        sessions,
+        events,
+        sourceRoot,
+        outputRoot,
+      });
+
+      expect(await fs.readFile(outputFile, "utf8")).toBe("committed artwork");
+      await expect(
+        fs.stat(path.join(outputRoot, files[1]))
+      ).resolves.toBeDefined();
+    } finally {
+      await fs.rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("does not rewrite unchanged images on subsequent builds", async () => {
     const outputRoot = await fs.mkdtemp(
       path.join(os.tmpdir(), "speaker-cards-watch-")
