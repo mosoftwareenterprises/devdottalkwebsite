@@ -1,6 +1,4 @@
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+import { loadSharedJson } from "../site/load-json.js";
 
 const weekdayFormatter = new Intl.DateTimeFormat("en-GB", {
   weekday: "long",
@@ -54,13 +52,8 @@ function getDateLabels(date) {
   };
 }
 
-// load raw array from JSON so that editors can easily read/write the file
-// __dirname equivalent in ESM, ensures Windows paths are handled correctly.
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const eventsPath = path.join(__dirname, "../../_data/events.json");
-
 export default () => {
-  const list = JSON.parse(fs.readFileSync(eventsPath, "utf-8"));
+  const list = loadSharedJson("events.json");
   const now = new Date();
 
   // enrich each entry with computed fields and sort chronologically

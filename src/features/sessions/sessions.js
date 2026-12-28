@@ -1,15 +1,8 @@
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
 import { isAllocatedSession } from "./allocated-session.js";
-
-// load raw array from JSON so that editors can easily read/write the file
-// __dirname equivalent in ESM, ensures Windows paths are handled correctly.
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const sessionsPath = path.join(__dirname, "../../_data/sessions.json");
+import { loadSharedJson } from "../site/load-json.js";
 
 export default () => {
-  const list = JSON.parse(fs.readFileSync(sessionsPath, "utf-8"));
+  const list = loadSharedJson("sessions.json");
   // enrich each entry with computed fields and sort by status
   const enriched = list.map((session, idx) => {
     return {

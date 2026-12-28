@@ -1,7 +1,8 @@
 import { createHash } from "crypto";
-import { existsSync, mkdirSync, readFileSync } from "fs";
+import { existsSync, mkdirSync } from "fs";
 import path from "path";
 import sharp from "sharp";
+import { loadSharedJson } from "../site/load-json.js";
 
 const TILE_CACHE_DIR = ".tilecache";
 const TILE_CROP_FRACTION = 0.5;
@@ -19,9 +20,7 @@ export function registerSessionTileImages(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ [TILE_CACHE_DIR]: "images/cropped" });
 
   eleventyConfig.on("eleventy.before", async () => {
-    const sessions = JSON.parse(
-      readFileSync("./src/_data/sessions.json", "utf-8")
-    );
+    const sessions = loadSharedJson("sessions.json");
     const tilePaths = [
       ...new Set(
         sessions

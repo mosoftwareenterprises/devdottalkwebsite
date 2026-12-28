@@ -1,13 +1,8 @@
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
 import { isAllocatedSession } from "../sessions/allocated-session.js";
+import { loadSharedJson } from "../site/load-json.js";
 
 // Derive a unique speakers list from sessions.json, deduplicating by name
 // and merging session history for speakers who have presented multiple times.
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const sessionsPath = path.join(__dirname, "../../_data/sessions.json");
-
 const sortSpeakers = (speakers) => {
   return [...speakers].sort((a, b) => {
     const lastA = a.name
@@ -27,7 +22,7 @@ const sortSpeakers = (speakers) => {
 };
 
 export default () => {
-  const list = JSON.parse(fs.readFileSync(sessionsPath, "utf-8"));
+  const list = loadSharedJson("sessions.json");
   const speakerMap = new Map();
   const pastSessions = list.filter(
     (session) => session.status === "past" && !isAllocatedSession(session)
