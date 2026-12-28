@@ -3,7 +3,7 @@ import MarkdownIt from "markdown-it";
 import { fileURLToPath } from "url";
 import { dirname, join, resolve } from "path";
 import { readFileSync } from "fs";
-import { isAllocatedSession } from "../../lib/allocated-session.js";
+import { isAllocatedSession } from "../../src/features/sessions/allocated-session.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(join(__dirname, "..", ".."));
@@ -15,8 +15,7 @@ const projectRoot = resolve(join(__dirname, "..", ".."));
  */
 export function createNunjucksEnv(data = {}) {
   const srcPath = join(projectRoot, "src");
-  const includesPath = join(srcPath, "_includes");
-  const env = nunjucks.configure([srcPath, includesPath], {
+  const env = nunjucks.configure([srcPath], {
     autoescape: false,
     trimBlocks: true,
     lstripBlocks: true,

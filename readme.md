@@ -6,6 +6,33 @@ To build and run it locally, install [mise](https://mise.jdx.dev/), then run `mi
 
 Production website at [https://devdottalk.uk](https://devdottalk.uk)
 
+## Source structure
+
+Pages, assets, templates and build-time logic live under
+[`src/features/`](src/features/), grouped by capability. Event location pages
+are in `src/features/events/locations/`; reusable templates live in each
+feature's `partials/` directory, with shared layout components under
+`src/features/site/partials/`. Eleventy excludes these partials from page
+generation. Explicit page permalinks and asset passthrough mappings preserve
+the public URLs.
+
+- `src/styles.css` owns global browser-site styles.
+- Feature CSS remains beside the feature components.
+- Event hero CSS is a private template used to render generated images.
+
+The JSON files in `src/_data/` remain the editable source of event and session
+data. Eleventy registers global data providers from their feature modules in
+`.eleventy.js`; event, session and speaker data refresh when the JSON changes
+during watch mode. Markdown and HTML rendering is registered by
+`src/features/site/register-rendering.js`.
+Feature image-generation hooks are registered from `.eleventy.js`.
+
+Committed source images live in `src/assets/images/`. Public image URLs remain
+under `/images/...`, Eleventy copies the source assets to that public path,
+and generated speaker-card and event-hero images are written to
+`_site/images/...` only when no committed source image has the same public
+path. `.tilecache/` is cache/output state, not a source asset location.
+
 ## Attendee comments
 
 Edit [the comments data](src/_data/comments.json) to add or update homepage comments. Each entry has `commentText`, `commentLink`, `commenter`, and `commentDate` fields. Enter dates as `YYYY-MM-DD`; the six newest comments appear on the homepage, with undated comments last. Leave names or dates empty until they are known.
@@ -110,7 +137,7 @@ If any test fails, the dev server will not start. Fix the failing tests and run 
 
 Use this monthly checklist to keep event updates complete.
 
-- [ ] Create the event page in `src/` (copy the previous month), then set frontmatter: `permalink`, `title`, `description`, `eventId`, `showVenueSection`.
+- [ ] Create the event page in `src/features/events/locations/` (copy the previous month), then set frontmatter: `permalink`, `title`, `description`, `eventId`, `showVenueSection`.
 - [ ] Add or update the event in `src/_data/events.json` with `id`, date/display fields, URL/title, location fields, `overview`, and `sessionIDs`.
 - [ ] Add or update talks in `src/_data/sessions.json` with unique session `id`, matching `eventID`, speaker/title/description, `status`, `videoUrl`, and `slidesUrl`.
 - [ ] Before updating `/next-event`, find the event it currently points to and set `status` to `past` for its assigned sessions. Do this when promoting the new event, even if the previous event date has not passed; leave unassigned or rescheduled sessions unchanged.
@@ -120,15 +147,15 @@ Use this monthly checklist to keep event updates complete.
   - every session with a nonzero `eventID = X` must be listed in event `id = X` `sessionIDs`; `eventID = 0` means no event is assigned
 - [ ] If no talks are confirmed yet, keep `sessionIDs` empty and show "coming soon" content.
 - [ ] Confirm the page wiring still works: `events.findById(eventId)`, `currentEvent.sessionIDs`, and `eventVenues.findByEvent(currentEvent)`.
-- [ ] If using a new venue, add an include under `src/_includes/venues/` and map it in `src/_includes/venue-details.njk`.
+- [ ] If using a new venue, add its template under `src/features/venues/partials/`, update `src/features/venues/eventVenues.js`, and map it in `venue-details.njk` in the partials directory.
 - [ ] Update ticketing links:
-  - `lumaEventId` (`evt-...`) on the event in `src/_data/events.json`. The floating ticket button on pages without an `eventId` (e.g. the homepage) uses the earliest upcoming event that has a `lumaEventId` (`events.nextTicketed`); do not hard-code an ID in `src/_includes/layout.njk`
+  - `lumaEventId` (`evt-...`) on the event in `src/_data/events.json`. The floating ticket button on pages without an `eventId` (e.g. the homepage) uses the earliest upcoming event that has a `lumaEventId` (`events.nextTicketed`); do not hard-code an ID in `src/features/site/partials/layout.njk`
   - `/tickets` redirect in `src/staticwebapp.config.json`
   - `/next-event` redirect in `src/staticwebapp.config.json`
 - [ ] When an event becomes past, add its event-page URL to `src/staticwebapp.config.json` as a permanent self-redirect (`route` and `redirect` use the same URL, with status code `301`) so the historical link stays stable.
 - [ ] When promoting the next event, update `/next-event` in `src/staticwebapp.config.json` to the new upcoming event page; remove or update any outdated event-specific short links without removing historical event URLs.
 - [ ] Update `src/_data/kofiSupporters.json` if new supporters were received.
-- [ ] Optional polish: refresh images in `src/images/`, verify `hideMainLogo`/`hideNextEventBanner`, and check month/title/ticket wording.
+- [ ] Optional polish: refresh images in `src/assets/images/`, verify `hideMainLogo`/`hideNextEventBanner`, and check month/title/ticket wording.
 - [ ] Validate before commit:
   - run `mise test`
   - run `mise run build`
@@ -147,20 +174,16 @@ Use this monthly checklist to keep event updates complete.
 
 ## Test Structure
 
-Tests are organized in the `tests/` directory:
+All tests live under `tests/`, with directories mirroring the related source.
+Shared fixtures and test helpers also live there:
 
 ```text
 tests/
-├── components/              # Component-specific tests
-│   ├── speaker-session.test.js
-│   ├── event-list-item.test.js
-│   ├── session-info-item.test.js
-│   └── floating-register-button.test.js
-├── fixtures/               # Mock data for tests
-│   └── data.js            # Fake session and event data (won't conflict with real data)
-├── helpers/               # Test utilities and helpers
-│   └── nunjucks.js        # Nunjucks rendering utilities for tests
-└── vitest.config.js       # Vitest configuration
+├── _data/                   # Shared data tests
+├── features/                # Feature tests, including mirrored partials/
+├── fixtures/data.js         # Shared fake session and event data
+└── helpers/nunjucks.js      # Nunjucks rendering utilities
+vitest.config.js             # Discovers tests under tests/
 ```
 
 ### Mock Data
