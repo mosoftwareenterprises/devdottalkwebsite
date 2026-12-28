@@ -202,6 +202,8 @@ export async function generateEventHeroImages({
   sourceRoot,
   outputRoot,
 }) {
+  if (!outputRoot) throw new Error("outputRoot is required");
+
   const records = getEventHeroRecords(sessions, events);
   const relativePaths = records.map(
     (record) =>

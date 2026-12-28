@@ -196,6 +196,8 @@ export async function generateSpeakerCardImages({
   sourceRoot,
   outputRoot,
 }) {
+  if (!outputRoot) throw new Error("outputRoot is required");
+
   const records = getSpeakerCardRecords(sessions, events);
   const cssPaths = [
     path.join(sourceRoot, CARD_CSS_PATH),

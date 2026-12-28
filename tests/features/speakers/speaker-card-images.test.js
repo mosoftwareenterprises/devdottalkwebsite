@@ -31,6 +31,16 @@ const events = [
 ];
 
 describe("speaker-card PNG generator", () => {
+  it("requires an explicit output root", async () => {
+    await expect(
+      generateSpeakerCardImages({
+        sessions,
+        events,
+        sourceRoot: process.cwd(),
+      })
+    ).rejects.toThrow(/outputRoot/);
+  });
+
   it("installs dependencies and Chromium in CI before building and testing", async () => {
     const workflow = await fs.readFile(
       ".github/workflows/azure-static-web-apps-yellow-plant-0da666103.yml",

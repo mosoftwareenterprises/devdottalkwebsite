@@ -56,6 +56,42 @@ const events = [
 ];
 
 describe("event hero image generator", () => {
+  it("requires an explicit output root", async () => {
+    await expect(
+      generateEventHeroImages({
+        sessions,
+        events,
+        sourceRoot: process.cwd(),
+      })
+    ).rejects.toThrow(/outputRoot/);
+  });
+
+  it("configures event image generation to write into _site", async () => {
+    const source = await fs.readFile(
+      "src/features/events/register-event-images.js",
+      "utf8"
+    );
+    expect(source).toContain('path.resolve("_site")');
+    expect(source).not.toContain(
+      'path.resolve("src")' + "\n" + "      outputRoot"
+    );
+  });
+
+  it("does not return or write source-relative paths outside an explicit output root", async () => {
+    const outputRoot = await fs.mkdtemp(path.join(os.tmpdir(), "event-output-"));
+    try {
+      const files = await generateEventHeroImages({
+        sessions,
+        events,
+        sourceRoot: path.join(process.cwd(), "src"),
+        outputRoot,
+      });
+      expect(await fs.stat(path.join(outputRoot, files[0]))).toBeDefined();
+    } finally {
+      await fs.rm(outputRoot, { recursive: true, force: true });
+    }
+  });
+
   it("groups speakers under their session in event session order", () => {
     const [record] = getEventHeroRecords(sessions, events);
 
