@@ -28,8 +28,16 @@ export default function (eleventyConfig) {
   eleventyConfig.addNunjucksFilter("openSpeakerSlots", openSpeakerSlots);
   eleventyConfig.addNunjucksFilter("isAllocatedSession", isAllocatedSession);
 
-  eleventyConfig.addPassthroughCopy("src/bluesky.js");
-  eleventyConfig.addPassthroughCopy("src/speaker-slots.js");
+  eleventyConfig.addPassthroughCopy({
+    "src/features/community/bluesky.js": "bluesky.js",
+    "src/features/community/bluesky.css": "bluesky.css",
+    "src/features/community/supporters.css": "supporters.css",
+    "src/features/sessions/speaker-slots.js": "speaker-slots.js",
+    "src/features/sessions/speaker-slots.css": "speaker-slots.css",
+    "src/features/speakers/speaker-card.css": "speaker-card.css",
+    "src/features/speakers/speaker-session.css": "speaker-session.css",
+    "src/features/speakers/speakers.css": "speakers.css",
+  });
   eleventyConfig.addPassthroughCopy("src/images");
   eleventyConfig.addPassthroughCopy("src/*.jpg");
   eleventyConfig.addPassthroughCopy("src/*.png");

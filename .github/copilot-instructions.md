@@ -14,7 +14,8 @@ Static community website built with **Eleventy (11ty)** and **Nunjucks templates
 - **YAML frontmatter** defines each page: layout, title, description, includeBlueskyPosts, permalink
 - **Base layout** (`src/_includes/layout.njk`) provides HTML scaffold with header, footer, favicon, OG tags
 - **Index page** (`src/index.njk`) composes feature-owned section templates.
-- **Feature slices** live under `src/_includes/features/` and group related templates, JavaScript, and focused tests. Shared layout components stay in `src/_includes/`.
+- **Feature pages and assets** live under `src/features/`; reusable feature templates and build-time logic live under `src/_includes/features/`. Shared layout components stay in `src/_includes/`.
+- **Tests** live under `tests/`, mirroring the relevant source directories.
 
 ### Component Patterns
 
@@ -30,7 +31,7 @@ Static community website built with **Eleventy (11ty)** and **Nunjucks templates
 
 Page templates invoke macros: `{% import "features/sessions/session-info-item.njk" as session %}`
 then call: `{{ session.sessionInfoItem(sess) }}` with a session object from the data file.  
-See [src/previous-sessions.njk](src/previous-sessions.njk) for examples.
+See [src/features/sessions/previous-sessions.njk](src/features/sessions/previous-sessions.njk) for examples.
 
 ### Image Handling
 
@@ -76,18 +77,18 @@ Eleventy copies static assets explicitly:
 
 | Path                                                     | Purpose                                                                |
 | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [src/*.njk](src/)                                        | Page templates (index, previous-sessions, call-for-speakers, etc.)     |
+| [src/features/](src/features/)                           | Feature pages and browser assets, including event location pages       |
 | [src/_includes/layout.njk](src/_includes/layout.njk)     | Base HTML template with logo, styles, OG tags                          |
-| [src/_includes/features/](src/_includes/features/)       | Feature-owned templates, logic, and focused tests                      |
+| [src/_includes/features/](src/_includes/features/)       | Feature-owned reusable templates and build-time logic                  |
 | [src/_includes/](src/_includes/)                         | Shared layout and site-wide components                                |
 | [.eleventy.js](.eleventy.js)                             | Config: image processing, markdown anchors, passthrough copy           |
 | [src/styles.css](src/styles.css)                         | Main stylesheet                                                        |
-| [src/bluesky.js](src/bluesky.js)                         | Bluesky social feed embed script                                       |
+| [src/features/community/bluesky.js](src/features/community/bluesky.js) | Bluesky social feed embed script                          |
 | [staticwebapp.config.json](src/staticwebapp.config.json) | Azure SWA redirects & SPA fallback                                     |
 
 ## Common Tasks
 
-**Add a new page**: Create `src/new-page.njk` with frontmatter + content  
+**Add a new page**: Create it under `src/features/` in the relevant feature, with frontmatter, an explicit permalink, and content.
 **Add index section**: Add its template under the appropriate `src/_includes/features/` slice and include it in [src/index.njk](src/index.njk).
 **Add session/event**: Update the shared event and session data; see the event runbook in `readme.md`.
 
@@ -132,4 +133,4 @@ Eleventy copies static assets explicitly:
 | jsdom              | DOM manipulation for image transforms |
 | markdown-it-anchor | Auto heading anchors                  |
 
-Vitest discovers feature tests under `src/_includes/features/` and shared tests under `tests/`.
+Vitest discovers all tests under `tests/`, organised to mirror the source tree.

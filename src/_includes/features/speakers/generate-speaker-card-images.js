@@ -9,7 +9,7 @@ const HORIZONTAL_PADDING = 28;
 const VERTICAL_PADDING = 14;
 const EXPORT_WIDTH = CARD_WIDTH + HORIZONTAL_PADDING * 2;
 const EXPORT_HEIGHT = CARD_HEIGHT + VERTICAL_PADDING * 2;
-const CARD_CSS_PATH = "speaker-card.css";
+const CARD_CSS_PATH = "features/speakers/speaker-card.css";
 const SPEAKER_POSITIONS = [
   "First",
   "Second",
@@ -206,7 +206,8 @@ export async function generateSpeakerCardImages({
       // Try the next supported source-root layout.
     }
   }
-  if (!cardCss) throw new Error("Unable to locate src/speaker-card.css");
+  if (!cardCss)
+    throw new Error("Unable to locate src/features/speakers/speaker-card.css");
 
   const browser = await chromium.launch({ headless: true });
   try {

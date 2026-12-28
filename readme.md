@@ -8,11 +8,12 @@ Production website at [https://devdottalk.uk](https://devdottalk.uk)
 
 ## Source structure
 
-Feature-specific templates, JavaScript and tests live together under
-[`src/_includes/features/`](src/_includes/features/), grouped by capability:
-events, sessions, speakers, venues, community, attending and home. Shared
-layout components remain in `src/_includes/`. Page entry points and public
-assets remain in `src/` so their URLs do not change.
+Feature-specific pages and browser assets live under
+[`src/features/`](src/features/), grouped by capability. Event location pages
+are in `src/features/events/locations/`. Reusable feature templates and
+build-time logic live under [`src/_includes/features/`](src/_includes/features/);
+shared layout components remain in `src/_includes/`. Explicit page permalinks
+and asset passthrough mappings preserve the public URLs.
 
 The JSON files in `src/_data/` remain the editable source of event and session
 data. Eleventy's JavaScript data files there delegate to their feature modules.
@@ -122,7 +123,7 @@ If any test fails, the dev server will not start. Fix the failing tests and run 
 
 Use this monthly checklist to keep event updates complete.
 
-- [ ] Create the event page in `src/` (copy the previous month), then set frontmatter: `permalink`, `title`, `description`, `eventId`, `showVenueSection`.
+- [ ] Create the event page in `src/features/events/locations/` (copy the previous month), then set frontmatter: `permalink`, `title`, `description`, `eventId`, `showVenueSection`.
 - [ ] Add or update the event in `src/_data/events.json` with `id`, date/display fields, URL/title, location fields, `overview`, and `sessionIDs`.
 - [ ] Add or update talks in `src/_data/sessions.json` with unique session `id`, matching `eventID`, speaker/title/description, `status`, `videoUrl`, and `slidesUrl`.
 - [ ] Before updating `/next-event`, find the event it currently points to and set `status` to `past` for its assigned sessions. Do this when promoting the new event, even if the previous event date has not passed; leave unassigned or rescheduled sessions unchanged.
@@ -159,20 +160,18 @@ Use this monthly checklist to keep event updates complete.
 
 ## Test Structure
 
-Feature tests live alongside their feature. Cross-feature and page tests,
-fixtures, and shared helpers remain in `tests/`:
+All tests live under `tests/`, with directories mirroring the related source.
+Shared fixtures and test helpers also live there:
 
 ```text
-src/_includes/features/
-├── events/__tests__/
-├── sessions/__tests__/
-├── speakers/__tests__/
-└── community/__tests__/
 tests/
-├── components/              # Cross-feature and page tests
+├── _data/                   # Shared data tests
+├── _includes/               # Shared and feature include tests
+│   └── features/
+├── features/                # Page and browser feature tests
 ├── fixtures/data.js         # Shared fake session and event data
 └── helpers/nunjucks.js      # Nunjucks rendering utilities
-vitest.config.js             # Discovers both test locations
+vitest.config.js             # Discovers tests under tests/
 ```
 
 ### Mock Data
