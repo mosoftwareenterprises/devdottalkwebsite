@@ -1,1 +1,1 @@
-export { default } from "../_includes/features/speakers/speakers.js";
+export { default } from "../features/speakers/speakers.js";

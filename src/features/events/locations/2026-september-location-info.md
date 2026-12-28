@@ -11,10 +11,10 @@ showVenueSection: true
 eventId: 21
 ---
 
-{% from "features/events/event-overview.njk" import eventOverview %}
-{% from "features/events/event-details.njk" import eventDate, eventTitle, floatingVenueLink %}
-{% from "features/sessions/speaker-session.njk" import speakerSession with context %}
-{% from "features/venues/venue-details.njk" import renderVenueDetails %}
+{% from "features/events/partials/event-overview.njk" import eventOverview %}
+{% from "features/events/partials/event-details.njk" import eventDate, eventTitle, floatingVenueLink %}
+{% from "features/sessions/partials/speaker-session.njk" import speakerSession with context %}
+{% from "features/venues/partials/venue-details.njk" import renderVenueDetails %}
 
 {% set currentEvent = events.findById(eventId) %}
 {% set eventVenue = eventVenues.findByEvent(currentEvent) %}

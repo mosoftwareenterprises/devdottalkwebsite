@@ -10,9 +10,9 @@ permalink: 2026-march-location-info.html
 showVenueSection: true
 ---
 
-{% from "features/events/event-overview.njk" import eventOverview %}
-{% from "features/venues/locationMapAndOverlay.njk" import locationMapAndOverlay %}
-{% from "features/sessions/speaker-session.njk" import speakerSession with context %}
+{% from "features/events/partials/event-overview.njk" import eventOverview %}
+{% from "features/venues/partials/locationMapAndOverlay.njk" import locationMapAndOverlay %}
+{% from "features/sessions/partials/speaker-session.njk" import speakerSession with context %}
 
 {% if showVenueSection %}
 <a id="floating-venue" href="#venue">

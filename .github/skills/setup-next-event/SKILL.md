@@ -118,7 +118,7 @@ Locate the event by ID or add it. Update/set these fields:
 }
 ```
 
-`lumaEventId` drives the floating ticket button. Event pages use their own event's ID; the homepage and other pages use the earliest upcoming event with a `lumaEventId` (`events.nextTicketed`). Never hard-code a checkout ID in `src/_includes/layout.njk`.
+`lumaEventId` drives the floating ticket button. Event pages use their own event's ID; the homepage and other pages use the earliest upcoming event with a `lumaEventId` (`events.nextTicketed`). Never hard-code a checkout ID in `src/features/site/partials/layout.njk`.
 
 **Critical checks:**
 

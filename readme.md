@@ -8,12 +8,13 @@ Production website at [https://devdottalk.uk](https://devdottalk.uk)
 
 ## Source structure
 
-Feature-specific pages and browser assets live under
+Pages, assets, templates and build-time logic live under
 [`src/features/`](src/features/), grouped by capability. Event location pages
-are in `src/features/events/locations/`. Reusable feature templates and
-build-time logic live under [`src/_includes/features/`](src/_includes/features/);
-shared layout components remain in `src/_includes/`. Explicit page permalinks
-and asset passthrough mappings preserve the public URLs.
+are in `src/features/events/locations/`; reusable templates live in each
+feature's `partials/` directory, with shared layout components under
+`src/features/site/partials/`. Eleventy excludes these partials from page
+generation. Explicit page permalinks and asset passthrough mappings preserve
+the public URLs.
 
 The JSON files in `src/_data/` remain the editable source of event and session
 data. Eleventy's JavaScript data files there delegate to their feature modules.
@@ -133,9 +134,9 @@ Use this monthly checklist to keep event updates complete.
   - every session with a nonzero `eventID = X` must be listed in event `id = X` `sessionIDs`; `eventID = 0` means no event is assigned
 - [ ] If no talks are confirmed yet, keep `sessionIDs` empty and show "coming soon" content.
 - [ ] Confirm the page wiring still works: `events.findById(eventId)`, `currentEvent.sessionIDs`, and `eventVenues.findByEvent(currentEvent)`.
-- [ ] If using a new venue, add its template under `src/_includes/features/venues/`, update `eventVenues.js`, and map it in `venue-details.njk` in that directory.
+- [ ] If using a new venue, add its template under `src/features/venues/partials/`, update `src/features/venues/eventVenues.js`, and map it in `venue-details.njk` in the partials directory.
 - [ ] Update ticketing links:
-  - `lumaEventId` (`evt-...`) on the event in `src/_data/events.json`. The floating ticket button on pages without an `eventId` (e.g. the homepage) uses the earliest upcoming event that has a `lumaEventId` (`events.nextTicketed`); do not hard-code an ID in `src/_includes/layout.njk`
+  - `lumaEventId` (`evt-...`) on the event in `src/_data/events.json`. The floating ticket button on pages without an `eventId` (e.g. the homepage) uses the earliest upcoming event that has a `lumaEventId` (`events.nextTicketed`); do not hard-code an ID in `src/features/site/partials/layout.njk`
   - `/tickets` redirect in `src/staticwebapp.config.json`
   - `/next-event` redirect in `src/staticwebapp.config.json`
 - [ ] When an event becomes past, add its event-page URL to `src/staticwebapp.config.json` as a permanent self-redirect (`route` and `redirect` use the same URL, with status code `301`) so the historical link stays stable.
@@ -166,9 +167,7 @@ Shared fixtures and test helpers also live there:
 ```text
 tests/
 ├── _data/                   # Shared data tests
-├── _includes/               # Shared and feature include tests
-│   └── features/
-├── features/                # Page and browser feature tests
+├── features/                # Feature pages, partials and logic tests
 ├── fixtures/data.js         # Shared fake session and event data
 └── helpers/nunjucks.js      # Nunjucks rendering utilities
 vitest.config.js             # Discovers tests under tests/

@@ -1,1 +1,1 @@
-export { default } from "../_includes/features/events/events.js";
+export { default } from "../features/events/events.js";

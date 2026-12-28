@@ -1,1 +1,1 @@
-export { default } from "../_includes/features/venues/eventVenues.js";
+export { default } from "../features/venues/eventVenues.js";

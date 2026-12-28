@@ -11,9 +11,9 @@ showVenueSection: false
 eventId: 27
 ---
 
-{% from "features/events/event-overview.njk" import eventOverview %}
-{% from "features/events/event-details.njk" import eventDate, eventTitle %}
-{% from "features/sessions/speaker-session.njk" import speakerSession with context %}
+{% from "features/events/partials/event-overview.njk" import eventOverview %}
+{% from "features/events/partials/event-details.njk" import eventDate, eventTitle %}
+{% from "features/sessions/partials/speaker-session.njk" import speakerSession with context %}
 
 {% set currentEvent = events.findById(eventId) %}
 

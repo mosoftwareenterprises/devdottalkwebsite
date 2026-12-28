@@ -1,10 +1,10 @@
 import markdownItAnchor from "markdown-it-anchor";
 import MarkdownIt from "markdown-it";
 import { JSDOM } from "jsdom";
-import { openSpeakerSlots } from "./src/_includes/features/sessions/open-speaker-slots.js";
-import { isAllocatedSession } from "./src/_includes/features/sessions/allocated-session.js";
-import { registerSessionTileImages } from "./src/_includes/features/sessions/tile-images.js";
-import { registerEventImages } from "./src/_includes/features/events/register-event-images.js";
+import { openSpeakerSlots } from "./src/features/sessions/open-speaker-slots.js";
+import { isAllocatedSession } from "./src/features/sessions/allocated-session.js";
+import { registerSessionTileImages } from "./src/features/sessions/tile-images.js";
+import { registerEventImages } from "./src/features/events/register-event-images.js";
 // Map to store image attributes from markdown extended syntax
 const imageAttributesMap = new Map();
 
@@ -13,6 +13,11 @@ function serializeDom(dom) {
 }
 
 export default function (eleventyConfig) {
+  eleventyConfig.addLayoutAlias("layout", "features/site/partials/layout.njk");
+  eleventyConfig.ignores.add("src/features/**/partials/**");
+  eleventyConfig.ignores.add("src/features/events/event-hero/*.html");
+  eleventyConfig.addWatchTarget("src/features/events/event-hero/");
+
   const markdownInline = new MarkdownIt({
     html: false,
     linkify: true,
@@ -158,7 +163,7 @@ export default function (eleventyConfig) {
   return {
     dir: {
       input: "src",
-      includes: "_includes",
+      includes: "",
       output: "_site",
     },
   };

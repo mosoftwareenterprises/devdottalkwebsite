@@ -12,14 +12,14 @@ Static community website built with **Eleventy (11ty)** and **Nunjucks templates
 
 - **Shared data files** hold events and sessions; templates render their content with Nunjucks macros.
 - **YAML frontmatter** defines each page: layout, title, description, includeBlueskyPosts, permalink
-- **Base layout** (`src/_includes/layout.njk`) provides HTML scaffold with header, footer, favicon, OG tags
+- **Base layout** (`src/features/site/partials/layout.njk`) provides HTML scaffold with header, footer, favicon, OG tags
 - **Index page** (`src/index.njk`) composes feature-owned section templates.
-- **Feature pages and assets** live under `src/features/`; reusable feature templates and build-time logic live under `src/_includes/features/`. Shared layout components stay in `src/_includes/`.
+- **Feature slices** live under `src/features/` and contain pages, assets, build-time logic and reusable templates in `partials/`. Shared layout components live under `src/features/site/partials/`.
 - **Tests** live under `tests/`, mirroring the relevant source directories.
 
 ### Component Patterns
 
-**Reusable macros** under `src/_includes/features/` define repeating content blocks:
+**Reusable macros** under `src/features/*/partials/` define repeating content blocks:
 
 - `eventItem(...)` – renders event cards. It now accepts **either** a legacy parameter list or an `event` object from the shared data file.
 - `sessionInfoItem(...)` – renders session entries. It now accepts **either** a legacy parameter list or a `session` object from the shared data file.
@@ -29,7 +29,7 @@ Static community website built with **Eleventy (11ty)** and **Nunjucks templates
 - Events data is stored centrally in `src/_data/events.json` with helper logic in `src/_data/events.js` that exposes `events.all`, `events.past`, and `events.upcoming`. Templates control which set to render via frontmatter field `eventScope` (`past`, `upcoming` or `all`).
 - Sessions data is stored centrally in `src/_data/sessions.json` with helper logic in `src/_data/sessions.js` that exposes `sessions.allEvents`, `sessions.pastEvents`, and `sessions.upcomingEvents`. Templates control which set to render via frontmatter field `sessionScope` (`pastEvents`, `upcomingEvents` or `allEvents`).
 
-Page templates invoke macros: `{% import "features/sessions/session-info-item.njk" as session %}`
+Page templates invoke macros: `{% import "features/sessions/partials/session-info-item.njk" as session %}`
 then call: `{{ session.sessionInfoItem(sess) }}` with a session object from the data file.  
 See [src/features/sessions/previous-sessions.njk](src/features/sessions/previous-sessions.njk) for examples.
 
@@ -78,9 +78,7 @@ Eleventy copies static assets explicitly:
 | Path                                                     | Purpose                                                                |
 | -------------------------------------------------------- | ---------------------------------------------------------------------- |
 | [src/features/](src/features/)                           | Feature pages and browser assets, including event location pages       |
-| [src/_includes/layout.njk](src/_includes/layout.njk)     | Base HTML template with logo, styles, OG tags                          |
-| [src/_includes/features/](src/_includes/features/)       | Feature-owned reusable templates and build-time logic                  |
-| [src/_includes/](src/_includes/)                         | Shared layout and site-wide components                                |
+| [src/features/site/partials/layout.njk](src/features/site/partials/layout.njk) | Base HTML layout and site-wide components               |
 | [.eleventy.js](.eleventy.js)                             | Config: image processing, markdown anchors, passthrough copy           |
 | [src/styles.css](src/styles.css)                         | Main stylesheet                                                        |
 | [src/features/community/bluesky.js](src/features/community/bluesky.js) | Bluesky social feed embed script                          |
@@ -89,7 +87,7 @@ Eleventy copies static assets explicitly:
 ## Common Tasks
 
 **Add a new page**: Create it under `src/features/` in the relevant feature, with frontmatter, an explicit permalink, and content.
-**Add index section**: Add its template under the appropriate `src/_includes/features/` slice and include it in [src/index.njk](src/index.njk).
+**Add index section**: Add its template under the appropriate `src/features/*/partials/` directory and include it in [src/index.njk](src/index.njk).
 **Add session/event**: Update the shared event and session data; see the event runbook in `readme.md`.
 
 **Update redirect**: Edit [staticwebapp.config.json](src/staticwebapp.config.json) routes

@@ -1,1 +1,1 @@
-export { default } from "../_includes/features/sessions/sessions.js";
+export { default } from "../features/sessions/sessions.js";
