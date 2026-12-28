@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { JSDOM } from "jsdom";
-import { renderTemplate } from "../../helpers/nunjucks.js";
+import { renderTemplate } from "../../../helpers/nunjucks.js";
 
 describe("attendee comments section", () => {
   const templatePath = "features/community/partials/section-reactions.njk";

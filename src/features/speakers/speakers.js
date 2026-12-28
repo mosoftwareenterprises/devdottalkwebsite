@@ -7,8 +7,6 @@ import { isAllocatedSession } from "../sessions/allocated-session.js";
 // and merging session history for speakers who have presented multiple times.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const sessionsPath = path.join(__dirname, "../../_data/sessions.json");
-const raw = fs.readFileSync(sessionsPath, "utf-8");
-const list = JSON.parse(raw);
 
 const sortSpeakers = (speakers) => {
   return [...speakers].sort((a, b) => {
@@ -29,6 +27,7 @@ const sortSpeakers = (speakers) => {
 };
 
 export default () => {
+  const list = JSON.parse(fs.readFileSync(sessionsPath, "utf-8"));
   const speakerMap = new Map();
   const pastSessions = list.filter(
     (session) => session.status === "past" && !isAllocatedSession(session)

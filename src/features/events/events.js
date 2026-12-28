@@ -58,10 +58,9 @@ function getDateLabels(date) {
 // __dirname equivalent in ESM, ensures Windows paths are handled correctly.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const eventsPath = path.join(__dirname, "../../_data/events.json");
-const raw = fs.readFileSync(eventsPath, "utf-8");
-const list = JSON.parse(raw);
 
 export default () => {
+  const list = JSON.parse(fs.readFileSync(eventsPath, "utf-8"));
   const now = new Date();
 
   // enrich each entry with computed fields and sort chronologically

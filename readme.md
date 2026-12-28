@@ -18,7 +18,9 @@ the public URLs.
 
 The JSON files in `src/_data/` remain the editable source of event and session
 data. Eleventy registers global data providers from their feature modules in
-`.eleventy.js`.
+`.eleventy.js`; event, session and speaker data refresh when the JSON changes
+during watch mode. Markdown and HTML rendering is registered by
+`src/features/site/register-rendering.js`.
 Feature image-generation hooks are registered from `.eleventy.js`.
 
 ## Attendee comments
@@ -168,7 +170,7 @@ Shared fixtures and test helpers also live there:
 ```text
 tests/
 ├── _data/                   # Shared data tests
-├── features/                # Feature pages, partials and logic tests
+├── features/                # Feature tests, including mirrored partials/
 ├── fixtures/data.js         # Shared fake session and event data
 └── helpers/nunjucks.js      # Nunjucks rendering utilities
 vitest.config.js             # Discovers tests under tests/

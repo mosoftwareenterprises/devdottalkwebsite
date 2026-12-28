@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { renderTemplate, htmlContains } from "../../helpers/nunjucks.js";
+import { renderTemplate, htmlContains } from "../../../helpers/nunjucks.js";
 
 describe("floating-register-button component", () => {
   const templatePath = "features/events/partials/floating-register-button.njk";

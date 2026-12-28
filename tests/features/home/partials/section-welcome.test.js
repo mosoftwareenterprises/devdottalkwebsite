@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderTemplate } from "../../helpers/nunjucks.js";
+import { renderTemplate } from "../../../helpers/nunjucks.js";
 
 describe("home welcome section", () => {
   it("introduces the meetup and links to its recordings", () => {

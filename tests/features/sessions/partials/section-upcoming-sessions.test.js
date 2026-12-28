@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { renderTemplate } from "../../helpers/nunjucks.js";
-import { mockSessions } from "../../fixtures/data.js";
+import { renderTemplate } from "../../../helpers/nunjucks.js";
+import { mockSessions } from "../../../fixtures/data.js";
 
 describe("index upcoming sessions section", () => {
   const templatePath = "features/sessions/partials/section-upcoming-sessions.njk";

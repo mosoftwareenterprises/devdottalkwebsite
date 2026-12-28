@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { JSDOM } from "jsdom";
-import { renderTemplate } from "../../helpers/nunjucks.js";
+import { renderTemplate } from "../../../helpers/nunjucks.js";
 
 describe("site footer", () => {
   it("includes the events calendar link in footer links", () => {

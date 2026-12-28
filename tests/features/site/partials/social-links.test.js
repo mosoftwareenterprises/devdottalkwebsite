@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { JSDOM } from "jsdom";
-import { renderTemplate } from "../../helpers/nunjucks.js";
+import { renderTemplate } from "../../../helpers/nunjucks.js";
 
 describe("social links component", () => {
   it("renders the shared social links with all expected destinations", () => {

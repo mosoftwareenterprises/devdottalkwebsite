@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { renderMacro } from "../../helpers/nunjucks.js";
-import { mockEvents, mockSessions } from "../../fixtures/data.js";
+import { renderMacro } from "../../../helpers/nunjucks.js";
+import { mockEvents, mockSessions } from "../../../fixtures/data.js";
 
 describe("speaker-session component", () => {
   const templatePath = "features/sessions/partials/speaker-session.njk";

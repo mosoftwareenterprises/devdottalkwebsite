@@ -7,10 +7,9 @@ import { isAllocatedSession } from "./allocated-session.js";
 // __dirname equivalent in ESM, ensures Windows paths are handled correctly.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const sessionsPath = path.join(__dirname, "../../_data/sessions.json");
-const raw = fs.readFileSync(sessionsPath, "utf-8");
-const list = JSON.parse(raw);
 
 export default () => {
+  const list = JSON.parse(fs.readFileSync(sessionsPath, "utf-8"));
   // enrich each entry with computed fields and sort by status
   const enriched = list.map((session, idx) => {
     return {

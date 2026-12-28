@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { JSDOM } from "jsdom";
-import { createNunjucksEnv } from "../../helpers/nunjucks.js";
+import { createNunjucksEnv } from "../../../helpers/nunjucks.js";
 import { join } from "path";
 import { readFileSync } from "fs";
 

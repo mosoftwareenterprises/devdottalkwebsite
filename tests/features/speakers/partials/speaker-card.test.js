@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
-import { renderMacro } from "../../helpers/nunjucks.js";
+import { renderMacro } from "../../../helpers/nunjucks.js";
 
 describe("speaker-card component", () => {
   const templatePath = "features/speakers/partials/speaker-card.njk";
