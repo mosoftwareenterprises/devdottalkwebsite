@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import loadVenues from "../../../src/_data/eventVenues.js";
+import loadVenues from "../../../src/features/venues/eventVenues.js";
 import { renderMacro } from "../../helpers/nunjucks.js";
 
 describe("event venue details", () => {

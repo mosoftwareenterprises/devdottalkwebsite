@@ -17,7 +17,8 @@ generation. Explicit page permalinks and asset passthrough mappings preserve
 the public URLs.
 
 The JSON files in `src/_data/` remain the editable source of event and session
-data. Eleventy's JavaScript data files there delegate to their feature modules.
+data. Eleventy registers global data providers from their feature modules in
+`.eleventy.js`.
 Feature image-generation hooks are registered from `.eleventy.js`.
 
 ## Attendee comments

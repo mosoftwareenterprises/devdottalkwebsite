@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { join } from "path";
 import { readFileSync } from "fs";
-import loadSpeakers from "../../src/_data/speakers.js";
+import loadSpeakers from "../../src/features/speakers/speakers.js";
 
 const sessionsPath = join(process.cwd(),
   "src",

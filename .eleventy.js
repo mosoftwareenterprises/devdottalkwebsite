@@ -5,6 +5,13 @@ import { openSpeakerSlots } from "./src/features/sessions/open-speaker-slots.js"
 import { isAllocatedSession } from "./src/features/sessions/allocated-session.js";
 import { registerSessionTileImages } from "./src/features/sessions/tile-images.js";
 import { registerEventImages } from "./src/features/events/register-event-images.js";
+import events from "./src/features/events/events.js";
+import sessions from "./src/features/sessions/sessions.js";
+import speakers from "./src/features/speakers/speakers.js";
+import eventVenues from "./src/features/venues/eventVenues.js";
+import build from "./src/features/site/build.js";
+import icons from "./src/features/site/icons.js";
+import site from "./src/features/site/site.js";
 // Map to store image attributes from markdown extended syntax
 const imageAttributesMap = new Map();
 
@@ -13,6 +20,14 @@ function serializeDom(dom) {
 }
 
 export default function (eleventyConfig) {
+  eleventyConfig.addGlobalData("events", events);
+  eleventyConfig.addGlobalData("sessions", sessions);
+  eleventyConfig.addGlobalData("speakers", speakers);
+  eleventyConfig.addGlobalData("eventVenues", eventVenues);
+  eleventyConfig.addGlobalData("build", build);
+  eleventyConfig.addGlobalData("icons", icons);
+  eleventyConfig.addGlobalData("site", site);
+
   eleventyConfig.addLayoutAlias("layout", "features/site/partials/layout.njk");
   eleventyConfig.ignores.add("src/features/**/partials/**");
   eleventyConfig.ignores.add("src/features/events/event-hero/*.html");

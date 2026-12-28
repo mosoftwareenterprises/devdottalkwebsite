@@ -4,7 +4,7 @@
   </h2>
   <p><a href="/calendar">View the full events calendar</a></p>
   <ul>
-    {# render the future list from the shared data file; the helper routines in src/_data/events.js
+    {# render the future list from the shared data file; the helper routines in src/features/events/events.js
        already keep this sorted.
     #}
     {% for ev in events.upcoming | rejectattr('isCancelled') %}
