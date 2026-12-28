@@ -13,11 +13,12 @@ Static community website built with **Eleventy (11ty)** and **Nunjucks templates
 - **Shared data files** hold events and sessions; templates render their content with Nunjucks macros.
 - **YAML frontmatter** defines each page: layout, title, description, includeBlueskyPosts, permalink
 - **Base layout** (`src/_includes/layout.njk`) provides HTML scaffold with header, footer, favicon, OG tags
-- **Index page** (`src/index.njk`) composed entirely of `{% include %}` statements pulling in 20+ section components
+- **Index page** (`src/index.njk`) composes feature-owned section templates.
+- **Feature slices** live under `src/_includes/features/` and group related templates, JavaScript, and focused tests. Shared layout components stay in `src/_includes/`.
 
 ### Component Patterns
 
-**Reusable macros** (`src/_includes/*.njk`) define repeating content blocks:
+**Reusable macros** under `src/_includes/features/` define repeating content blocks:
 
 - `eventItem(...)` – renders event cards. It now accepts **either** a legacy parameter list or an `event` object from the shared data file.
 - `sessionInfoItem(...)` – renders session entries. It now accepts **either** a legacy parameter list or a `session` object from the shared data file.
@@ -27,7 +28,7 @@ Static community website built with **Eleventy (11ty)** and **Nunjucks templates
 - Events data is stored centrally in `src/_data/events.json` with helper logic in `src/_data/events.js` that exposes `events.all`, `events.past`, and `events.upcoming`. Templates control which set to render via frontmatter field `eventScope` (`past`, `upcoming` or `all`).
 - Sessions data is stored centrally in `src/_data/sessions.json` with helper logic in `src/_data/sessions.js` that exposes `sessions.allEvents`, `sessions.pastEvents`, and `sessions.upcomingEvents`. Templates control which set to render via frontmatter field `sessionScope` (`pastEvents`, `upcomingEvents` or `allEvents`).
 
-Page templates invoke macros: `{% import "session-info-item.njk" as session %}`  
+Page templates invoke macros: `{% import "features/sessions/session-info-item.njk" as session %}`
 then call: `{{ session.sessionInfoItem(sess) }}` with a session object from the data file.  
 See [src/previous-sessions.njk](src/previous-sessions.njk) for examples.
 
@@ -77,8 +78,8 @@ Eleventy copies static assets explicitly:
 | -------------------------------------------------------- | ---------------------------------------------------------------------- |
 | [src/*.njk](src/)                                        | Page templates (index, previous-sessions, call-for-speakers, etc.)     |
 | [src/_includes/layout.njk](src/_includes/layout.njk)     | Base HTML template with logo, styles, OG tags                          |
-| [src/_includes/*.njk](src/_includes/)                    | Reusable macros (eventItem, sessionInfoItem, floating-register-button) |
-| [src/_includes/index/](src/_includes/index/)             | Index page sections (section-welcome.njk, section-venues.njk, etc.)    |
+| [src/_includes/features/](src/_includes/features/)       | Feature-owned templates, logic, and focused tests                      |
+| [src/_includes/](src/_includes/)                         | Shared layout and site-wide components                                |
 | [.eleventy.js](.eleventy.js)                             | Config: image processing, markdown anchors, passthrough copy           |
 | [src/styles.css](src/styles.css)                         | Main stylesheet                                                        |
 | [src/bluesky.js](src/bluesky.js)                         | Bluesky social feed embed script                                       |
@@ -87,7 +88,7 @@ Eleventy copies static assets explicitly:
 ## Common Tasks
 
 **Add a new page**: Create `src/new-page.njk` with frontmatter + content  
-**Add index section**: Create `src/_includes/index/section-name.njk`, include in [src/index.njk](src/index.njk)  
+**Add index section**: Add its template under the appropriate `src/_includes/features/` slice and include it in [src/index.njk](src/index.njk).
 **Add session/event**: Update the shared event and session data; see the event runbook in `readme.md`.
 
 **Update redirect**: Edit [staticwebapp.config.json](src/staticwebapp.config.json) routes
@@ -131,4 +132,4 @@ Eleventy copies static assets explicitly:
 | jsdom              | DOM manipulation for image transforms |
 | markdown-it-anchor | Auto heading anchors                  |
 
-No TypeScript, linting, or unit tests in project.
+Vitest discovers feature tests under `src/_includes/features/` and shared tests under `tests/`.

@@ -6,6 +6,18 @@ To build and run it locally, install [mise](https://mise.jdx.dev/), then run `mi
 
 Production website at [https://devdottalk.uk](https://devdottalk.uk)
 
+## Source structure
+
+Feature-specific templates, JavaScript and tests live together under
+[`src/_includes/features/`](src/_includes/features/), grouped by capability:
+events, sessions, speakers, venues, community, attending and home. Shared
+layout components remain in `src/_includes/`. Page entry points and public
+assets remain in `src/` so their URLs do not change.
+
+The JSON files in `src/_data/` remain the editable source of event and session
+data. Eleventy's JavaScript data files there delegate to their feature modules.
+Feature image-generation hooks are registered from `.eleventy.js`.
+
 ## Attendee comments
 
 Edit [the comments data](src/_data/comments.json) to add or update homepage comments. Each entry has `commentText`, `commentLink`, `commenter`, and `commentDate` fields. Enter dates as `YYYY-MM-DD`; the six newest comments appear on the homepage, with undated comments last. Leave names or dates empty until they are known.
@@ -120,7 +132,7 @@ Use this monthly checklist to keep event updates complete.
   - every session with a nonzero `eventID = X` must be listed in event `id = X` `sessionIDs`; `eventID = 0` means no event is assigned
 - [ ] If no talks are confirmed yet, keep `sessionIDs` empty and show "coming soon" content.
 - [ ] Confirm the page wiring still works: `events.findById(eventId)`, `currentEvent.sessionIDs`, and `eventVenues.findByEvent(currentEvent)`.
-- [ ] If using a new venue, add an include under `src/_includes/venues/` and map it in `src/_includes/venue-details.njk`.
+- [ ] If using a new venue, add its template under `src/_includes/features/venues/`, update `eventVenues.js`, and map it in `venue-details.njk` in that directory.
 - [ ] Update ticketing links:
   - `lumaEventId` (`evt-...`) on the event in `src/_data/events.json`. The floating ticket button on pages without an `eventId` (e.g. the homepage) uses the earliest upcoming event that has a `lumaEventId` (`events.nextTicketed`); do not hard-code an ID in `src/_includes/layout.njk`
   - `/tickets` redirect in `src/staticwebapp.config.json`
@@ -147,20 +159,20 @@ Use this monthly checklist to keep event updates complete.
 
 ## Test Structure
 
-Tests are organized in the `tests/` directory:
+Feature tests live alongside their feature. Cross-feature and page tests,
+fixtures, and shared helpers remain in `tests/`:
 
 ```text
+src/_includes/features/
+├── events/__tests__/
+├── sessions/__tests__/
+├── speakers/__tests__/
+└── community/__tests__/
 tests/
-├── components/              # Component-specific tests
-│   ├── speaker-session.test.js
-│   ├── event-list-item.test.js
-│   ├── session-info-item.test.js
-│   └── floating-register-button.test.js
-├── fixtures/               # Mock data for tests
-│   └── data.js            # Fake session and event data (won't conflict with real data)
-├── helpers/               # Test utilities and helpers
-│   └── nunjucks.js        # Nunjucks rendering utilities for tests
-└── vitest.config.js       # Vitest configuration
+├── components/              # Cross-feature and page tests
+├── fixtures/data.js         # Shared fake session and event data
+└── helpers/nunjucks.js      # Nunjucks rendering utilities
+vitest.config.js             # Discovers both test locations
 ```
 
 ### Mock Data

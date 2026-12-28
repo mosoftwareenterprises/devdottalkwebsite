@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { openSpeakerSlots } from "../../lib/open-speaker-slots.js";
+import { openSpeakerSlots } from "../open-speaker-slots.js";
 
 const event = (overrides = {}) => ({
   id: 1,

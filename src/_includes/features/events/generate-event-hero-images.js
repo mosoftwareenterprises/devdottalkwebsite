@@ -2,14 +2,14 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { isAllocatedSession } from "./allocated-session.js";
+import { isAllocatedSession } from "../sessions/allocated-session.js";
 import {
   escapeHtml,
   getEventLabels,
   imageDataUri,
   isPlaceholderSpeaker,
   writeFileIfChanged,
-} from "./generate-speaker-card-images.js";
+} from "../speakers/generate-speaker-card-images.js";
 
 // 16:9 at 1280x720, rendered at 2x for a 2560x1440 PNG.
 const HERO_WIDTH = 1280;

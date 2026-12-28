@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import eventsData from "../../src/_data/events.js";
+import eventsData from "../../../../_data/events.js";
 
 describe("events.nextTicketed", () => {
   afterEach(() => {

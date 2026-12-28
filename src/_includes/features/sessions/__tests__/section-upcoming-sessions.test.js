@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { renderTemplate } from "../helpers/nunjucks.js";
-import { mockSessions } from "../fixtures/data.js";
+import { renderTemplate } from "../../../../../tests/helpers/nunjucks.js";
+import { mockSessions } from "../../../../../tests/fixtures/data.js";
 
 describe("index upcoming sessions section", () => {
-  const templatePath = "_includes/index/section-upcoming-sessions.njk";
+  const templatePath = "_includes/features/sessions/section-upcoming-sessions.njk";
 
   it("does not display allocated session details", () => {
     const html = renderTemplate(templatePath, {

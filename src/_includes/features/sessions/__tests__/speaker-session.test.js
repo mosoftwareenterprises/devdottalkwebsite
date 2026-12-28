@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { renderMacro } from "../helpers/nunjucks.js";
-import { mockEvents, mockSessions } from "../fixtures/data.js";
+import { renderMacro } from "../../../../../tests/helpers/nunjucks.js";
+import { mockEvents, mockSessions } from "../../../../../tests/fixtures/data.js";
 
 describe("speaker-session component", () => {
-  const templatePath = "_includes/speaker-session.njk";
+  const templatePath = "_includes/features/sessions/speaker-session.njk";
   const macroName = "speakerSession";
 
   it("hides allocated session details without reporting a missing session", () => {

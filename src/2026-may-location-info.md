@@ -10,10 +10,10 @@ permalink: 2026-may-location-info.html
 showVenueSection: true
 ---
 
-{% from "event-overview.njk" import eventOverview %}
-{% from "event-details.njk" import eventDate, eventTitle, eventVenueName, floatingVenueLink %}
-{% from "locationMapAndOverlay.njk" import locationMapAndOverlay %}
-{% from "speaker-session.njk" import speakerSession with context %}
+{% from "features/events/event-overview.njk" import eventOverview %}
+{% from "features/events/event-details.njk" import eventDate, eventTitle, eventVenueName, floatingVenueLink %}
+{% from "features/venues/locationMapAndOverlay.njk" import locationMapAndOverlay %}
+{% from "features/sessions/speaker-session.njk" import speakerSession with context %}
 
 {% set mayEvent = events.findById(17) %}
 

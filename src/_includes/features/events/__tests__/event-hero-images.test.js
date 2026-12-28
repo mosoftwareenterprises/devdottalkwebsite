@@ -8,7 +8,7 @@ import {
   eventHeroHtml,
   generateEventHeroImages,
   getEventHeroRecords,
-} from "../../lib/generate-event-hero-images.js";
+} from "../generate-event-hero-images.js";
 
 const sessions = [
   {

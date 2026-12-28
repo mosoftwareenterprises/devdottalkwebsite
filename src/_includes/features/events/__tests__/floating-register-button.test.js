@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { renderTemplate, htmlContains } from "../helpers/nunjucks.js";
+import { renderTemplate, htmlContains } from "../../../../../tests/helpers/nunjucks.js";
 
 describe("floating-register-button component", () => {
-  const templatePath = "_includes/floating-register-button.njk";
+  const templatePath = "_includes/features/events/floating-register-button.njk";
 
   describe("renders button structure", () => {
     it("should include Luma checkout script", () => {

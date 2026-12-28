@@ -93,7 +93,7 @@
         {% elif events and events.nextTicketed %}
           {% set ticketSystemEventId = events.nextTicketed.lumaEventId %}
         {% endif %}
-        {% include "floating-register-button.njk" %}
+        {% include "features/events/floating-register-button.njk" %}
     
         {% if hideNextEventBanner %}
           {% else %}
@@ -102,7 +102,7 @@
             </section>
         {% endif %}
         {{ content | safe }}
-        {% include "index/section-buy-us-a-coffee.njk" %}
+        {% include "features/community/section-buy-us-a-coffee.njk" %}
       </main>
       {% if includeBlueskyPosts %}
         <div

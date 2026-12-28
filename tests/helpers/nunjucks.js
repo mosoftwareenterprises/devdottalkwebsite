@@ -3,7 +3,7 @@ import MarkdownIt from "markdown-it";
 import { fileURLToPath } from "url";
 import { dirname, join, resolve } from "path";
 import { readFileSync } from "fs";
-import { isAllocatedSession } from "../../lib/allocated-session.js";
+import { isAllocatedSession } from "../../src/_includes/features/sessions/allocated-session.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(join(__dirname, "..", ".."));

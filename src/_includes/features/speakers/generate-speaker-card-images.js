@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
-import { isAllocatedSession } from "./allocated-session.js";
+import { isAllocatedSession } from "../sessions/allocated-session.js";
 
 const CARD_WIDTH = 527;
 const CARD_HEIGHT = 764;

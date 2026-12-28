@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { renderTemplate } from "../helpers/nunjucks.js";
-import { mockEvents, mockSessions } from "../fixtures/data.js";
+import { renderTemplate } from "../../../../../tests/helpers/nunjucks.js";
+import { mockEvents, mockSessions } from "../../../../../tests/fixtures/data.js";
 
 describe("index upcoming events section", () => {
-  const templatePath = "_includes/index/section-upcoming-events.njk";
+  const templatePath = "_includes/features/events/section-upcoming-events.njk";
 
   it("renders date and title for upcoming events", () => {
     const html = renderTemplate(templatePath, {

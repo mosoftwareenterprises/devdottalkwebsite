@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { JSDOM } from "jsdom";
-import { renderTemplate } from "../helpers/nunjucks.js";
+import { renderTemplate } from "../../../../../tests/helpers/nunjucks.js";
 
 describe("attendee comments section", () => {
-  const templatePath = "_includes/index/section-reactions.njk";
+  const templatePath = "_includes/features/community/section-reactions.njk";
 
   it("renders each comment and its metadata from the supplied data", () => {
     const html = renderTemplate(templatePath, {

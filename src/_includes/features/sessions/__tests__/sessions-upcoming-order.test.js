@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import loadSessions from "../../src/_data/sessions.js";
+import loadSessions from "../../../../_data/sessions.js";
 
 function hasMarkOliverFirstSpeaker(session) {
   return session.firstSpeakerName === "Mark Oliver";

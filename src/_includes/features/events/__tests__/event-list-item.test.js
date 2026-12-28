@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { renderMacro } from "../helpers/nunjucks.js";
-import { mockEvents, mockSessions } from "../fixtures/data.js";
+import { renderMacro } from "../../../../../tests/helpers/nunjucks.js";
+import { mockEvents, mockSessions } from "../../../../../tests/fixtures/data.js";
 
 describe("event-list-item component", () => {
-  const templatePath = "_includes/event-list-item.njk";
+  const templatePath = "_includes/features/events/event-list-item.njk";
   const macroName = "eventItem";
 
   it("does not show an empty sessions heading for an allocated session", () => {

@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
-import { renderMacro } from "../helpers/nunjucks.js";
+import { renderMacro } from "../../../../../tests/helpers/nunjucks.js";
 
 describe("speaker-card component", () => {
-  const templatePath = "_includes/speaker-card.njk";
+  const templatePath = "_includes/features/speakers/speaker-card.njk";
   const macroName = "speakerCard";
   const args = [
     "November 25th",

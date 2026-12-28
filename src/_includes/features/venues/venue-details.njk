@@ -1,5 +1,5 @@
-{% from "venues/k101-location-data.njk" import k101VenueDetails %}
-{% from "venues/pg22-location-data.njk" import pg22VenueDetails %}
+{% from "features/venues/k101-location-data.njk" import k101VenueDetails %}
+{% from "features/venues/pg22-location-data.njk" import pg22VenueDetails %}
 {% macro renderVenueDetails(venue, eventRecord) %}
     {% if not venue %}
         <p>Venue details for this event will be announced soon.</p>

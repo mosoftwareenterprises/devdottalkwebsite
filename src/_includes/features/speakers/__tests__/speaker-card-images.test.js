@@ -8,7 +8,7 @@ import {
   generateSpeakerCardImages,
   getSpeakerCardRecords,
   speakerCardHtml,
-} from "../../lib/generate-speaker-card-images.js";
+} from "../generate-speaker-card-images.js";
 
 const sessions = [
   {

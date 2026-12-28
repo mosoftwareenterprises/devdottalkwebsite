@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { renderMacro, extractElements } from "../helpers/nunjucks.js";
-import { mockSessions } from "../fixtures/data.js";
+import { renderMacro, extractElements } from "../../../../../tests/helpers/nunjucks.js";
+import { mockSessions } from "../../../../../tests/fixtures/data.js";
 
 describe("session-info-item component", () => {
-  const templatePath = "_includes/session-info-item.njk";
+  const templatePath = "_includes/features/sessions/session-info-item.njk";
   const macroName = "sessionInfoItem";
 
   describe("renders session information (new object style)", () => {
