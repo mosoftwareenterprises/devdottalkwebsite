@@ -10,6 +10,16 @@ import eventVenues from "./src/features/venues/eventVenues.js";
 import build from "./src/features/site/build.js";
 import icons from "./src/features/site/icons.js";
 import site from "./src/features/site/site.js";
+
+const featureStyles = {
+  "src/features/community/bluesky.css": "bluesky.css",
+  "src/features/community/supporters.css": "supporters.css",
+  "src/features/sessions/speaker-slots.css": "speaker-slots.css",
+  "src/features/speakers/speaker-card.css": "speaker-card.css",
+  "src/features/speakers/speaker-session.css": "speaker-session.css",
+  "src/features/speakers/speakers.css": "speakers.css",
+};
+
 export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("events", events);
   eleventyConfig.addGlobalData("sessions", sessions);
@@ -29,14 +39,9 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({
     "src/features/community/bluesky.js": "bluesky.js",
-    "src/features/community/bluesky.css": "bluesky.css",
-    "src/features/community/supporters.css": "supporters.css",
     "src/features/sessions/speaker-slots.js": "speaker-slots.js",
-    "src/features/sessions/speaker-slots.css": "speaker-slots.css",
-    "src/features/speakers/speaker-card.css": "speaker-card.css",
-    "src/features/speakers/speaker-session.css": "speaker-session.css",
-    "src/features/speakers/speakers.css": "speakers.css",
   });
+  eleventyConfig.addPassthroughCopy(featureStyles);
   eleventyConfig.addPassthroughCopy({
     "src/assets/images": "images",
   });

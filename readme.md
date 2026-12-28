@@ -16,6 +16,10 @@ feature's `partials/` directory, with shared layout components under
 generation. Explicit page permalinks and asset passthrough mappings preserve
 the public URLs.
 
+- `src/styles.css` owns global browser-site styles.
+- Feature CSS remains beside the feature components.
+- Event hero CSS is a private template used to render generated images.
+
 The JSON files in `src/_data/` remain the editable source of event and session
 data. Eleventy registers global data providers from their feature modules in
 `.eleventy.js`; event, session and speaker data refresh when the JSON changes
