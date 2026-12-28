@@ -16,6 +16,14 @@ function getTileCropFilename(srcPath) {
   return `tile-${hash}.${ext}`;
 }
 
+function getSourceImagePath(srcPath) {
+  const normalizedPath = srcPath.replace(/^\//, "");
+  const imageRelativePath = normalizedPath.startsWith("images/")
+    ? path.join("assets", normalizedPath)
+    : normalizedPath;
+  return path.join("src", imageRelativePath);
+}
+
 export function registerSessionTileImages(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ [TILE_CACHE_DIR]: "images/cropped" });
 
@@ -40,7 +48,7 @@ export function registerSessionTileImages(eleventyConfig) {
       const filename = getTileCropFilename(tilePath);
       const outputPath = path.join(TILE_CACHE_DIR, filename);
       if (!existsSync(outputPath)) {
-        const srcFilePath = path.join("src", tilePath);
+        const srcFilePath = getSourceImagePath(tilePath);
         const metadata = await sharp(srcFilePath).metadata();
         const cropWidth = Math.round(metadata.width * TILE_CROP_FRACTION);
         const cropLeft = Math.round((metadata.width - cropWidth) / 2);

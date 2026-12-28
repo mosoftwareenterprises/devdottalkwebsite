@@ -13,13 +13,13 @@ export function registerEventImages(eleventyConfig) {
       sessions,
       events,
       sourceRoot: path.resolve("src"),
-      outputRoot: path.resolve("src"),
+      outputRoot: path.resolve("_site"),
     });
     await generateEventHeroImages({
       sessions,
       events,
       sourceRoot: path.resolve("src"),
-      outputRoot: path.resolve("src"),
+      outputRoot: path.resolve("_site"),
     });
   });
 }

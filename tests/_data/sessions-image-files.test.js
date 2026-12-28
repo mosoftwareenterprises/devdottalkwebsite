@@ -2,9 +2,9 @@ import { describe, it, expect } from "vitest";
 import { join } from "path";
 import { readFileSync, existsSync } from "fs";
 
-const srcDir = join(process.cwd(), "src");
+const assetsDir = join(process.cwd(), "src", "assets");
 const sessions = JSON.parse(
-  readFileSync(join(srcDir, "_data", "sessions.json"), "utf8")
+  readFileSync(join(process.cwd(), "src", "_data", "sessions.json"), "utf8")
 );
 
 const imageFields = ["BioPicUrl", "TileImageLocation"];
@@ -32,7 +32,7 @@ describe("sessions image files", () => {
     const missing = references
       .filter(
         ({ value }) =>
-          !existsSync(join(srcDir, decodeURI(value.replace(/^\//, ""))))
+          !existsSync(join(assetsDir, decodeURI(value.replace(/^\/?/, ""))))
       )
       .map(({ id, key, value }) => `session ${id} ${key}: ${value}`);
 

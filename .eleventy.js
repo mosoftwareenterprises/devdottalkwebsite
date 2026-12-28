@@ -37,7 +37,9 @@ export default function (eleventyConfig) {
     "src/features/speakers/speaker-session.css": "speaker-session.css",
     "src/features/speakers/speakers.css": "speakers.css",
   });
-  eleventyConfig.addPassthroughCopy("src/images");
+  eleventyConfig.addPassthroughCopy({
+    "src/assets/images": "images",
+  });
   eleventyConfig.addPassthroughCopy("src/*.jpg");
   eleventyConfig.addPassthroughCopy("src/*.png");
   eleventyConfig.addPassthroughCopy("src/*.svg");

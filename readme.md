@@ -23,6 +23,12 @@ during watch mode. Markdown and HTML rendering is registered by
 `src/features/site/register-rendering.js`.
 Feature image-generation hooks are registered from `.eleventy.js`.
 
+Committed source images live in `src/assets/images/`. Public image URLs remain
+under `/images/...`, Eleventy copies the source assets to that public path,
+and generated speaker-card and event-hero images are written to
+`_site/images/...`. `.tilecache/` is cache/output state, not a source asset
+location.
+
 ## Attendee comments
 
 Edit [the comments data](src/_data/comments.json) to add or update homepage comments. Each entry has `commentText`, `commentLink`, `commenter`, and `commentDate` fields. Enter dates as `YYYY-MM-DD`; the six newest comments appear on the homepage, with undated comments last. Leave names or dates empty until they are known.
@@ -145,7 +151,7 @@ Use this monthly checklist to keep event updates complete.
 - [ ] When an event becomes past, add its event-page URL to `src/staticwebapp.config.json` as a permanent self-redirect (`route` and `redirect` use the same URL, with status code `301`) so the historical link stays stable.
 - [ ] When promoting the next event, update `/next-event` in `src/staticwebapp.config.json` to the new upcoming event page; remove or update any outdated event-specific short links without removing historical event URLs.
 - [ ] Update `src/_data/kofiSupporters.json` if new supporters were received.
-- [ ] Optional polish: refresh images in `src/images/`, verify `hideMainLogo`/`hideNextEventBanner`, and check month/title/ticket wording.
+- [ ] Optional polish: refresh images in `src/assets/images/`, verify `hideMainLogo`/`hideNextEventBanner`, and check month/title/ticket wording.
 - [ ] Validate before commit:
   - run `mise test`
   - run `mise run build`

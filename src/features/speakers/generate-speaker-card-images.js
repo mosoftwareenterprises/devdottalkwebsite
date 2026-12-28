@@ -54,7 +54,11 @@ export function getEventLabels(event) {
 export async function imageDataUri(imagePath, sourceRoot) {
   if (!imagePath) return "";
   try {
-    const absolutePath = path.join(sourceRoot, imagePath.replace(/^\//, ""));
+    const normalizedPath = imagePath.replace(/^\//, "");
+    const imageRelativePath = normalizedPath.startsWith("images/")
+      ? path.join("assets", normalizedPath)
+      : normalizedPath;
+    const absolutePath = path.join(sourceRoot, imageRelativePath);
     const buffer = await fs.readFile(absolutePath);
     const extension = path.extname(absolutePath).toLowerCase();
     const mime =
